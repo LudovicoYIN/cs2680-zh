@@ -98,7 +98,7 @@ def chapter_11(actions):
     results = []
     for item in actions:
         if not item["authorized"]:
-            results.append("等待授权")
+            results.append("等待授权" if item["receipt"] is None else "授权异常")
         elif item["receipt"] is None:
             results.append("待回执")
         elif item["receipt"]:

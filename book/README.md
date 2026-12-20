@@ -1,38 +1,76 @@
 # CS2680 现代 AI 系统中文实践教程
 
-从读懂一次工具调用出发，逐步搭建、评估和优化智能体，再追到模型服务、GPU、队列和缓存。章节按哈佛 CS2680 的课堂顺序编排。第一章从同一份工作文件开始，分四节做出离线会话观察台。第 3 章给观察台接上自己画的调用树，第 5 章用同一份实录排练演示；第 12、17、23 章再沿用这个程序分析服务请求。可以直接从第一章的两次真实回答开始，跟着截图、运行记录和例题学习。各节附上原课页码或指定材料，方便回到英文原图或原题。各章最后留一道换输入的练习。网页版可以先自己作答，再点开参考解答。
+一次文件读取如何变成智能体的回答？为什么同一个服务换一组请求就慢下来？本书沿哈佛 CS2680 的课程顺序，从工具回执追踪到 GPU 执行，用单卡实验检验系统设计。
 
-[从第一章开始](chapter-01/README.md) · [3090 实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/3090-lab.md) · [原课最终课表](https://cs2680.seas.harvard.edu/#schedule)
+[课程地图与五个项目](guide/README.md) · [开始第一章](chapter-01/README.md) · [原课课表](https://cs2680.seas.harvard.edu/#schedule) · [离线阅读包](https://github.com/LudovicoYIN/cs2680-zh/releases/latest/download/CS2680-coursebook-offline.zip)
 
-读 PDF 或离线教材时，可以点击「原课 PDF」联网跳到哈佛课件的对应页。发布包里的会话记录、练习和插图可以离线使用。
+![从任务到硬件的四层观测](chapter-01/assets/fig-01-4.png)
 
-小节末的「课程出处」可查哈佛原课页码或指定阅读。「延伸阅读」链接到 Datawhale 原教材的具体小节。比如学到 1.2 时，可以先在观察台找到文件回执，有兴趣自己实现这个循环时，再读《Hello-Agents》的 ReAct 小节。
+**图 0.1　从任务到硬件的四层观测。** 框内数字指向对应章节；沿同一请求向下追踪，才能区分工具等待、推理耗时与设备瓶颈。
 
-基础要求是能阅读简单的 Python 和终端命令。读课件、回放随书记录、手算以及运行读取 JSON 的 Python 练习都可以在普通电脑上完成。重新生成模型候选和运行引擎压测时，再进入五个实践项目。命令中的仓库根目录是包含 `book/` 和 `coursework/` 的那一级。
-
-第一次打开教材，可以先用浏览器试三道题。它们读取包内保存的实验数据，普通电脑无需启动模型。纸笔读者在对应小节可以找到同一组原始数和核对方法。
-
-| 你想验证的问题 | 从哪儿开始 | 做到哪一步就算读懂 |
+| 研究问题 | 实验入口 | 可复核的证据 |
 | --- | --- | --- |
-| 智能体真的重新读文件了吗？ | [第 1 章，第 1.2 节](chapter-01/README.md#section-2) | 指出文件回执、委派回执各是哪一行，并解释追问轮为什么找不到新读取。 |
-| 用户到底在等哪一段？ | [第 12 章，第 12.1 节](chapter-12/README.md#section-1) | 换一道请求仍能从原始时刻算出首字后的等待，说明客户端还看不到哪个时间点。 |
-| 两个槽位一定提高吞吐吗？ | [第 21 章，第 21.2 节](chapter-21/README.md#section-2) | 切换客户端数后，能用同一批输入给出有适用条件的结论。 |
+| 智能体重新读过文件吗？ | [第 1.2 节](chapter-01/README.md#section-2) | 工具请求、文件回执与委派编号 |
+| 用户等在哪一步？ | [第 12.1 节](chapter-12/README.md#section-1) | 发出、首段可见、结束三个时刻 |
+| 多开一个槽就能提速吗？ | [第 21.2 节](chapter-21/README.md#section-2) | 固定请求后改变客户端数与槽数 |
 
-做完这三节，可以独立完成[换一份记录的三道自测题](tryout/README.md)，再用核对说明看自己的判断是卡在事件配对、计时单位，还是指标选择。
+[参与共建](https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md) · [21 天组队学习](study/README.md) · [Mini AI System 综合项目](chapter-24/README.md#section-5) · [术语和论文索引](atlas/README.md)
 
-开始写代码时，在解压后同时看得到 `book/` 和 `coursework/` 的目录打开终端。独立的 Python 代码块可以保存为这里的 `practice.py`，用 `python3 practice.py` 运行。遇到明确要求修改 `work.py` 或 `my-course/chNN.py` 的步骤，请在指定文件中修改。提示找不到 JSON 时，先检查终端当前目录与书中要求是否一致。
+## 如何复现实验
 
-## 留下自己的 24 章作品集
+离线包解压后打开根目录的 `index.html`。随书回放和练习只需浏览器与 Python 3.8 以上版本。重跑模型时参见 [3090 实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/3090-lab.md)。课件、原始记录与 Datawhale 延伸阅读列在相关小节，网页中 ↗ 表示联网链接。
 
-每章各做一件小作品，可以从任一章开始。比如在仓库或解压包根目录运行 `python3 book/practice/run.py start 03`，终端会显示委派记录的输入、预期结果和文件位置。打开 `my-course/ch03.py`，把父调用、当前调用、工具名连成一条边。读到第 3.3 节时运行 `python3 book/practice/run.py check 03`，第二组输入会把一次父子委派换成两个平级读取。检查没有通过时，用终端给出的那一组输入对照自己的图。重复运行 start 会保留已经写下的内容。
+在同时包含 `book/` 和 `coursework/` 的目录打开终端。独立代码段可保存为 `practice.py` 后运行。下例用第 3 章练习调用树，其他章节替换两位章号即可。Windows 可用 `py -3` 代替 `python3`。
 
-| 学习时刻 | 可以做什么 |
-| --- | --- |
-| 第一次读，想先用纸笔 | 照 start 显示的输入手算；遇到困难先用 `python3 book/practice/run.py hint 03` 找出该看哪个字段；需要对照代码时再用 `python3 book/practice/run.py example 03`。 |
-| 做完一章 | 在 `my-course/ch03.md` 写下哪条记录支持结论，以及改变什么条件后结论会变。样本检查只核对函数的返回值。 |
-| 准备分享或结业 | 运行 `python3 book/practice/run.py report`，打开 `my-course/作品集.md`。它包含已核对的样本、你的结果和解释；修改函数后，重新 check 才能更新该章成绩。 |
+```sh
+python3 book/practice/run.py start 03
+# 编辑 my-course/ch03.py，在 ch03.md 记录依据
+python3 book/practice/run.py check 03
+python3 book/practice/run.py report
+```
 
-这些命令需要 Python 3.8 或更新版本，无需安装第三方库。Windows 可将命令开头的 `python3` 换为 `py -3`。标有实验文件名的输入摘自随书记录，标有教学样本或变式的输入用来检验推理。第一章观察台可直接运行，第 12、17、23 章继续给同一工具增加指标；逐章函数则便于保存自己的判断，并在结业时重放。
+重复运行 start 会保留已有解法。将 `check 03` 换为 `hint 03` 查看提示，换为 `example 03` 查看参考实现。作品集位于 `my-course/作品集.md`。完成三组实验后，可用[独立自测题](tryout/README.md)检验推理。
+
+<a id="section-2"></a>
+
+## 从零实现的五个实验
+
+这条路线是本书补充的教学实验。用 Python 3.8 及以上版本，标准库即可。前两项组成编码智能体与评测器，后三项组成小型推理服务。可以从实验 1 或 3 开始。原课程的五个项目保留在后面的课程地图里。
+
+| 入口 | 亲手实现 | 验收依据 |
+| --- | --- | --- |
+| [1 · 第 4 章](chapter-04/README.md#section-4) | 从工具回执决定下一步 | 修复中位数，已正确时不改写 |
+| [2 · 第 8 章](chapter-08/README.md#section-4) | 编写独立评分器 | 区分回归通过和任务交付 |
+| [3 · 第 12 章](chapter-12/README.md#section-4) | 实现单头因果注意力 | 修改未来输入不影响过去分布 |
+| [4 · 第 19 章](chapter-19/README.md#section-4) | 追加 KV，验证草稿 | 逐步核对概率，再做万次抽样 |
+| [5 · 第 24 章](chapter-24/README.md#section-4) | 接入 HTTP 服务并计算指标 | 保留原始计时，复算 P50、P95 与吞吐 |
+
+### 从空白函数开始
+
+在解压根目录运行第一条命令，打开 `my-course/studio/agent.py`，找到 TODO 后替换抛出异常的那一行。再运行第二条命令。想从推理开始，可以先改 tiny.py，再检查第 3 项。
+
+```sh
+python3 book/studio/lab.py start
+python3 book/studio/lab.py check 1
+```
+
+重复运行 start 只会补齐缺少的文件。check 读取个人目录，省略序号会依次检查五项。遇到 NotImplementedError 时，沿报错栈找到尚未填写的函数。第二项需要第一项，第四项需要第三项，第五项需要第三、四项。
+
+### 先看一份可工作的结果
+
+```sh
+python3 book/studio/lab.py demo
+```
+
+demo 运行随书参考实现，不读取个人答案。前四项会报告修复轨迹、评分逻辑、因果性和采样检验是否通过。第五项在本机临时端口收发 HTTP 请求，输出两行 JSON 计时数据，自动关闭服务。
+
+### 从五个实现到十二个实验
+
+[张量与矩阵](chapter-12/README.md#section-5)和[GPU 执行模型](chapter-13/README.md#section-5)可按需回看。执行 `python3 book/studio/mechanics.py` 可重算实验 6–12。最后用 `python3 book/studio/mini.py` 把工具、模型、HTTP 服务与评分器接起来。
+
+### 交付一份什么样的报告？
+
+保留一次失败、一次修复和一组只改变一个条件的对照。写下你预测哪项指标变化、测到了什么、哪些原因尚未排除。例如，缓存减少了输入投影行数，但计时仍含客户端和连接成本。把这一点写清楚，比只报一个加速比更有用。
 
 ## 第一篇　大语言模型与智能体
 
@@ -74,8 +112,8 @@
 
 | 项目 | 交付与验收 |
 | --- | --- |
-| [1 · Mads-Lens](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
-| [2 · Mads-Loop](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
-| [3 · Mads-Opt](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/03-mads-opt/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf) | 根据工具记录改进运行框架，比较和回放各次候选。 |
-| [4 · Mads-Serve](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/04-mads-serve/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
-| [5 · Mads-Stack](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/05-mads-stack/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
+| [项目 1](guide/README.md#project-1) · [Mads-Lens](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
+| [项目 2](guide/README.md#project-2) · [Mads-Loop](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
+| [项目 3](guide/README.md#project-3) · [Mads-Opt](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf) | 根据工具记录改进运行框架，比较和回放各次候选。 |
+| [项目 4](guide/README.md#project-4) · [Mads-Serve](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
+| [项目 5](guide/README.md#project-5) · [Mads-Stack](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |

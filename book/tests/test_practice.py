@@ -1,6 +1,7 @@
 """Verify the learner workflow using only files shipped in the offline edition."""
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,19 @@ class OfflinePracticeTests(unittest.TestCase):
             subprocess.run([sys.executable, str(book / "package.py"), str(archive)], check=True)
             with ZipFile(archive) as package:
                 package.extractall(root)
+
+            # Check the examples readers copy, independently of the CLI solutions.
+            for number, function in [("08", "accepted"), ("10", "costs")]:
+                chapter = root / f"book/chapter-{number}/README.md"
+                blocks = re.findall(r"```python\n(.*?)```", chapter.read_text(encoding="utf-8"), re.S)
+                example = next(block for block in blocks if f"def {function}(" in block)
+                check = (
+                    "from book.practice.cases import samples\n"
+                    f"for label, data, expected in samples({int(number)}):\n"
+                    f"    assert {function}(data) == expected, label\n"
+                )
+                subprocess.run([sys.executable, "-c", example + "\n" + check],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
 
             def cli(*args, expected_status=0):
                 result = subprocess.run(

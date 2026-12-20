@@ -13,9 +13,41 @@ async function main() {
   try {
     const ctx = await browser.newContext({offline: true, viewport: {width: 375, height: 820}});
     const page = await ctx.newPage();
+    await page.goto(pathToFileURL(path.join(root, 'book/print.html')).href);
+    for (let n = 1; n <= 24; n++) {
+      const figures = page.locator('#chapter-' + String(n).padStart(2, '0') + ' figure');
+      const labels = await figures.evaluateAll(items => items.map(f =>
+        f.querySelector('img')?.naturalWidth && f.querySelector('figcaption strong')?.textContent));
+      assert(labels.length >= 4, '缺少插图 ' + n);
+      labels.forEach((label, i) => assert(label && label.startsWith('图 ' + n + '.' + (i + 1) + '　'), String(label)));
+    }
+    assert.equal(await page.locator('article h3[id$="-studio"]').count(), 5);
+    assert.equal(await page.locator('figure img[src$=".svg"]').count(), 31);
+    assert(await page.locator('figure img').evaluateAll(imgs => imgs.every(i=>i.complete && i.naturalWidth)));
+    assert(await page.locator('.paper-toc a').evaluateAll(as => as.length===24 && as.every(a=>a.innerText.length>5)));
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('requestfailed', r => errors.push(r.url()));
+    await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
+    await page.waitForURL('**/book/guide/index.html');
+    assert.equal(await page.locator('tr[id^="lesson-"]').count(), 24);
+    await page.locator('#lesson-19 a[href*="chapter-19"]').click();
+    await page.locator('header a[href$="#lesson-19"]').click();
+    assert.equal(new URL(page.url()).hash, '#lesson-19');
+    if (fs.existsSync(path.join(root, 'doc/slides'))) {
+      await page.locator('#lesson-19 a[href*="doc/readings"]').click();
+      await page.locator('.course-return').click();
+      await page.locator('.resources a[href*="doc/slides"]').click();
+      await page.locator('.course-return').click();
+      assert(page.url().endsWith('/chapter-19/index.html'));
+    }
+    await page.locator('main a[href$="#project-4"]').first().click();
+    assert.equal(new URL(page.url()).hash, '#project-4');
+    if (fs.existsSync(path.join(root, 'doc/assignments'))) {
+      await page.locator('a[href$="/assignment4.html"]').filter({hasText:'中文题面'}).click();
+      await page.locator('.course-return').click();
+      assert.equal(new URL(page.url()).hash, '#project-4');
+    }
     const lab = page.locator('.evidence-lab');
     const feedback = lab.getByRole('status', {includeHidden:true});
     async function enter(chapter, section) {
@@ -72,7 +104,7 @@ async function main() {
     await page.emulateMedia({media:'screen'});
 
     await page.goto(home);
-    await page.locator('a[href="tryout/index.html"]').click();
+    await page.locator('main a[href="tryout/index.html"]').click();
     const answers = page.locator('details.answer');
     assert.equal(await answers.count(), 3);
     assert.equal(await page.locator('details[open]').count(), 0);
@@ -87,9 +119,9 @@ async function main() {
     }
     await page.goto(home);
     await page.getByRole('link', {name:'整本打印 / 存为 PDF'}).click();
-    assert.equal(await page.locator('article').count(), 26);
+    assert.equal(await page.locator('article').count(), 29);
     assert.equal(await page.locator('article .answer').count(), 27);
-    assert.equal(await page.locator('article[id^=chapter-] h2').count(), 78);
+    assert.equal(await page.locator('article[id^=chapter-] h2').count(), 114);
     assert(await page.locator('main a[href^="#"]').evaluateAll(as =>
       as.every(a => document.getElementById(a.hash.slice(1)))));
     assert(await page.locator('main img').evaluateAll(imgs =>
@@ -117,8 +149,32 @@ async function main() {
     assert.match(await read.locator('pre').last().innerText(), /JADE-2525F1/);
     await agent.locator(':scope > summary').click();
     assert.equal(await read.isVisible(), false);
+    await page.goto(pathToFileURL(path.join(root, 'book/chapter-17/index.html')).href);
+    const demo = page.locator('.schedule-demo');
+    const advance = demo.getByRole('button', {name:'下一步'});
+    await advance.click();
+    await advance.click();
+    const message = demo.getByRole('status');
+    assert.match(await message.innerText(), /只有一块/);
+    await demo.locator('select').selectOption('5');
+    assert.match(await message.innerText(), /C 现在入槽/);
+    await demo.locator('input').uncheck();
+    assert.match(await message.innerText(), /整批模式/);
+    for (let i = 0; i < 4; i++) await advance.click();
+    assert.match(await message.innerText(), /时刻 7 完成/);
+    await demo.locator('input').check();
+    assert.match(await message.innerText(), /时刻 5 完成/);
+    await demo.getByRole('button', {name:'回到起点'}).click();
+    assert.equal(await demo.locator('tbody tr').count(), 1);
+    await page.getByRole('searchbox').fill('FlashAttention');
+    await page.locator('.find ol a').first().click();
+    assert(page.url().endsWith('chapter-19/index.html#section-5'));
+    assert.equal(await page.locator('math').count(),3);
+    await page.getByRole('searchbox').fill('综合项目 Mini');
+    await page.locator('.find ol a').first().click();
+    assert(page.url().endsWith('chapter-24/index.html#section-5'));
     assert.deepEqual(errors, []);
-    console.log('断网复核通过：目录跳转、8 组互动条件、错误反馈、纸笔备用题和独立试读单。');
+    console.log('断网复核通过：目录跳转、逐步调度、8 组互动条件、错误反馈、纸笔备用题和独立试读单。');
   } finally {
     await browser.close();
   }

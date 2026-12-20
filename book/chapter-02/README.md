@@ -1,22 +1,48 @@
 # 第 2 章　从终端读懂 Claude Code 的工作循环
 
-原课 9 月 9 日 · [本讲课件与阅读](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/lectures/02-how-claude-code-works/README.md)
+原课 9 月 9 日 · [课件与阅读](../guide/README.md#lesson-02) · [项目 1](../guide/README.md#project-1)
 
-第一章里，你已经把工具请求和回执配成了可展开的卡片。这次从终端开始，把一次对话拆成事件，看看怎样把同样的过程交给程序观察。用随书记录可以完成本章；想接入模型时再打开[实验环境说明](https://github.com/LudovicoYIN/cs2680-zh/blob/add2d81bb8289904b426c38f91bcae9706b10fd1/coursework/assignments/01-mads-lens/README.md)。
+同一终端可以交错处理多个会话。用会话标识恢复轮次，用调用编号配对请求与结果。随书记录可离线回放，接入模型见[实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md)。
 
-终端关掉又打开，怎样找回刚才那次追问？你要为观察台做一张分会话的轮次表，让同一人的两轮保留下来，即使其间插进了别的会话。
-
-**动笔前**　在仓库根目录运行 `python3 book/practice/run.py start 02`，可以取到本章的第一份输入。
+**练习**　`python3 book/practice/run.py start 02`
 
 ## 2.1 模型第一眼能看到什么？
 
 打开一个有百个文件的目录，问“项目里如何计算中位数”。模型收到任务说明、已有上下文和工具定义；文件内容要经过读取才能进入这次推理。先把你期望看到的第一条动作写下来。知道文件名时可直接读取；只知道函数名时，搜索能先把候选路径缩小。
 
+**写一个能从失败中继续的循环。** 下面用一个字典模拟练习目录。决策函数只看历史回执，执行函数才接触文件。这里用写好的规则代替模型选择动作，便于把每一步单独停下来检查。
+
+![失败如何改变下一步](assets/fig-02-1.png)
+
+**图 2.1　失败如何改变下一步。** 教学代码把两次读取计入同一个预算；当上限为 1 时，循环在第二个请求执行前停止。
+
+```python
+def choose(history):
+    if not history:
+        return "Read", "report.py"
+    last = history[-1]
+    if last["ok"]:
+        return "Answer", last["text"]
+    return "Read", "lab/report.py"
+
+def run(files, budget=2):
+    history = []
+    while True:
+        action, value = choose(history)
+        if action == "Answer":
+            return value, history
+        if len(history) >= budget:
+            return "读取预算已用完", history
+        history.append({"path": value, "ok": value in files, "text": files.get(value)})
+
+answer, log = run({"lab/report.py": "中位数在第 8 行"})
+print(answer, [row["ok"] for row in log])
+assert run({})[0] == "读取预算已用完"
+```
+
+输出为 `中位数在第 8 行 [False, True]`。第一次错误改变了第二次动作。把文件移到 `report.py`，日志应只剩一次成功；把预算改为 1，仍用原目录，循环会在第二次读取前停下。最后试一个空文件。判断成功用的是路径是否存在，空字符串也能成为合法回执。
+
 看[真实修复记录](../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl)的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。
-
-可以用一句话复核自己的解释：“函数在磁盘上”描述环境，“工具已把函数正文返回给模型”描述本轮输入。中间如果只有一次搜索命中，模型此时可能只看过匹配行；要解释整个函数的行为，还得看完整定义。
-
-**动手**　把首轮和次轮分别写在两张纸条上，每张只留会话标识和本轮调用数。暂时盖住回答文本，看看还有哪个字段能把它们连起来。
 
 **延伸阅读**　[Datawhale《Hello-Agents》第 9.2.2 节](https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/第九章%20上下文工程.md#922-上下文检索与智能体式搜索)讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。
 
@@ -25,6 +51,20 @@
 ## 2.2 把终端输出变成一轮可恢复的对话
 
 JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用[首轮](../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl)与[追问记录](../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl)代替现场生成，先看最后一行。
+
+**在两轮之间插入另一个用户的请求。** 用三条教学记录模拟两个终端交替工作。甲的追问没有调用工具，这一轮也得留在时间线上。
+
+![三个轮次按会话分组](assets/fig-02-2.png)
+
+**图 2.2　三个轮次按会话分组。** 计数为零的追问仍占一轮；删去它会漏掉甲的第二次交互。
+
+```python
+turns = [("甲", 2), ("乙", 1), ("甲", 0)]
+sessions = {}
+for session, count in turns:
+    sessions.setdefault(session, []).append(count)
+print(sessions)
+```
 
 ```bash
 claude -p '读取 README.md，只回答其中的编号。' --output-format stream-json --verbose > first.jsonl
@@ -40,7 +80,7 @@ from pathlib import Path
 
 folder = Path("coursework/assignments/01-mads-lens/results")
 for file in sorted(folder.glob("nested-live-turn*.jsonl")):
-    events = [json.loads(line) for line in file.read_text().splitlines()]
+    events = [json.loads(line) for line in file.read_text(encoding="utf-8").splitlines()]
     calls = [block["name"] for e in events
              for block in e.get("message", {}).get("content", [])
              if block["type"] == "tool_use"]
@@ -63,8 +103,6 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 试着把“编号是 A”写进项目说明，然后设想第二天磁盘上已换成 B。下次会话一开始就读到 A，错误比丢掉这条记忆更难察觉。项目说明更适合留“编号从哪份文件读取”，让值随任务重新取得。
 
-**动手**　把纸条打乱成“甲第一轮、乙第一轮、甲第二轮”。按最后一次出现覆盖旧值会丢失哪一轮？用这个顺序检验恢复逻辑。
-
 > 课程出处　[原课 PDF 第 15–26 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=15)
 
 ## 2.4 给观察台选择扩展点
@@ -79,8 +117,30 @@ for file in sorted(folder.glob("nested-live-turn*.jsonl")):
 
 > 课程出处　[原课 PDF 第 28–40 页](https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=28)
 
-### 章末练习　断线后还缺哪条消息？
+## 2.5 终端断线后，哪一步可以重放？
+
+设一轮任务先读源码，再写入修改。终端只收到了写入请求，随即断线。日志中缺失回执可以对应两个世界：工具从未收到请求，或者已经改完文件，回执在返程丢失。即使最后一行完全一样，恢复动作也可能不同。
+
+![确认消息与实际提交分离](assets/focus-02-3.png)
+
+**图 2.3　确认消息与实际提交分离。** 虚线表示丢失。恢复时先查 w7 对应的结果，避免把同一段代码追加两次。
+
+可以把待执行操作先写到日志。恢复时用「会话号、调用号」查找持久化结果；若查不到，还要核对工作区版本。只有操作记录和修改能一起提交时，空记录才足以证明没有执行。
+
+![恢复决策需要两类证据](assets/focus-02-4.png)
+
+**图 2.4　恢复决策需要两类证据。** 表中假定版本只能递增，第二行另有执行器的未提交证明。
+
+把一次写入换成“只读查询”，重试通常不会产生重复修改，却可能读到更新的内容。若目标是复现实验，还要固定读取的版本。
+
+**本章小结**　断线恢复需要区分未执行和确认丢失。
+
+**基础自查**　指出最后一次已确认的副作用。
+
+### 章末练习　进阶 · 断线后还缺哪条消息？
 
 一份日志只保留了工具请求和最后的模型回复，中间断线了。写下观察台现在可以恢复的两种信息，以及要补取的那种信息。
 
 **参考解答**　可以恢复“模型打算调用什么”和“最终回复说了什么”。要证明工具执行成功，还需要同一次调用的结果事件及状态。仅靠重新打开旧会话无法推断中间发生了什么。
+
+**挑战**　构造一份相同的本地日志，对应两种不同的远端状态。
