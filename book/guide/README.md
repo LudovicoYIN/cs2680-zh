@@ -1,6 +1,6 @@
 # 课程地图
 
-第一次来，从[第一章](../chapter-01/README.md)追踪一次文件读取。想先试一试，打开[三道自测题](../tryout/README.md)。已在跟课的读者可以按日期查资料，或从五个项目里选一份记录复核。想动手搭系统，进入[从零实现的五个实验](../README.md#section-2)。带 ↗ 的链接需要联网。
+第一次来，从[第一章](../chapter-01/README.md)追踪一次文件读取。想先试一试，打开[三道自测题](../tryout/README.md)。已在跟课的读者可以按日期查资料，或从五个项目里选一份记录复核。想动手搭系统，进入[从零实现的五个实验](../README.md#section-2)。读到不易理解的地方，欢迎[提出问题](https://github.com/LudovicoYIN/cs2680-zh/issues/new/choose)或[参与共建](https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md)。带 ↗ 的链接需要联网。
 
 [21 天学习计划](../study/README.md) · [综合项目](../chapter-24/README.md#section-5) · [张量与概率](../chapter-12/README.md#section-5) · [GPU 与 CUDA](../chapter-13/README.md#section-5) · [术语索引](../atlas/README.md)
 
@@ -48,7 +48,7 @@
 
 打开[随书记录](../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl)，配合[第 1 章](../chapter-01/README.md)复核。沿着第一轮的工具请求找到子智能体的读取回执。哪一行证明它真的打开了文件？用第 3 章的调用树标出主、子调用的编号。
 
-[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/01-mads-lens/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment1)
+[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment1)
 
 <a id="project-2"></a>
 
@@ -56,7 +56,7 @@
 
 打开[随书记录](../../coursework/assignments/02-mads-loop/results/ansible-tests.json)，配合[第 8 章](../chapter-08/README.md)复核。对比原版与候选的两组检查。即使目标全部通过，保留检查少过一项会怎样？把“修好问题”和“没有回归”分别写成一个条件。
 
-[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/02-mads-loop/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment2)
+[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment2)
 
 <a id="project-3"></a>
 
@@ -64,7 +64,7 @@
 
 打开[随书记录](../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json)，配合[第 15 章](../chapter-15/README.md)复核。比较每轮补丁和得分。回退后怎样证明程序确实恢复到了先前的版本？把分数和补丁指纹并排写进记录。
 
-[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/03-mads-opt/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment3) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf)
+[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment3) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf)
 
 <a id="project-4"></a>
 
@@ -72,7 +72,7 @@
 
 打开[随书记录](../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json)，配合[第 19 章](../chapter-19/README.md)复核。同批二十题用时缩短，成功数却从 7 变成 5。找出哪些题新增通过、哪些题丢分。把整批用时与成功题数分别报告，再解释是否应当切换配置。
 
-[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/04-mads-serve/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment4) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf)
+[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment4) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf)
 
 <a id="project-5"></a>
 
@@ -80,4 +80,4 @@
 
 打开[随书记录](../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json)，配合[第 24 章](../chapter-24/README.md)复核。检查两轮是否复用了模型进程。系统题与仓库题各自的分母是多少？写下复验所需的环境、输入和评分方式，交给同伴重算。
 
-[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/05-mads-stack/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment5) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf)
+[完整工程](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md) · [英文原题](https://cs2680.seas.harvard.edu/assignments/assignment5) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf)

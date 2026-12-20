@@ -18,7 +18,7 @@
 
 ## 15.2 加了提示以后，名字该怎么写？
 
-[Element 实验](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/03-mads-opt/element-lab/README.md)中，自主候选通过 52 项。提供文件和分片要求后通过 58 项；进一步限定修改位置与范围后，一份候选通过全部 61 项。各阶段使用的信息量不同。
+[Element 实验](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/element-lab/README.md)中，自主候选通过 52 项。提供文件和分片要求后通过 58 项；进一步限定修改位置与范围后，一份候选通过全部 61 项。各阶段使用的信息量不同。
 
 ![Element 实验的 61 项检查](assets/fig-15-1.png)
 

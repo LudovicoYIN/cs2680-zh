@@ -2,7 +2,7 @@
 
 原课 9 月 9 日 · [课件与阅读](../guide/README.md#lesson-02) · [项目 1](../guide/README.md#project-1)
 
-同一终端可以交错处理多个会话。用会话标识恢复轮次，用调用编号配对请求与结果。随书记录可离线回放，接入模型见[实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/8a863699115a5585cd27b3b604c516e62c243990/coursework/assignments/01-mads-lens/README.md)。
+同一终端可以交错处理多个会话。用会话标识恢复轮次，用调用编号配对请求与结果。随书记录可离线回放，接入模型见[实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md)。
 
 **练习**　`python3 book/practice/run.py start 02`
 

@@ -218,7 +218,7 @@ function render(directory) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title><style>${css}</style></head>
 <body class="${chapter ? 'chapter' : guide ? 'guide' : 'contents'}">
-<header><div class="bar"><a href="${directory === __dirname ? '#main' : '../index.html'}">CS2680 · 教材目录</a><a href="${guideLink}">课程地图</a><a href="${prefix}tryout/index.html">自测</a><a href="${prefix}study/index.html">21 天计划</a><a href="${prefix}atlas/index.html">术语</a>${schedule}${pdfLink}${find}${directory === __dirname ? '<a href="print.html">整本打印 / 存为 PDF</a>' : '<button type="button" onclick="window.print()">打印本页</button>'}</div></header>
+<header><div class="bar"><a href="${directory === __dirname ? '#main' : '../index.html'}">CS2680 · 教材目录</a><a href="${guideLink}">课程地图</a><a href="${prefix}tryout/index.html">自测</a><a href="${prefix}study/index.html">21 天计划</a><a href="${prefix}atlas/index.html">术语</a><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md">参与共建 ↗</a>${schedule}${pdfLink}${find}${directory === __dirname ? '<a href="print.html">整本打印 / 存为 PDF</a>' : '<button type="button" onclick="window.print()">打印本页</button>'}</div></header>
 <div class="layout"><nav aria-label="本页目录"><strong>本页目录</strong>${menu}${resources}</nav>
 <main id="main">${md.renderer.render(tokens,md.options,{})}${neighbors ? `<footer aria-label="章节翻页">${neighbors}</footer>` : ''}</main></div>
 <script>
@@ -274,12 +274,12 @@ function printArticle(directory, md, tokens) {
 const directories = [__dirname, ...['guide', ...chapterDirs, 'tryout', 'study', 'atlas'].map(name => path.join(__dirname, name))];
 const articles = directories.map(render);
 const titlePage = `<section class="title-page">
-  <div class="edition">CS 2680　　 /　　 SYSTEMS　　 ·　　 02</div>
+  <div class="edition">CS 2680　　 /　　 SYSTEMS　　 ·　　 0.1.1</div>
   <div class="book-title">从零构建现代 AI 系统</div>
   <div class="subtitle">从智能体到大模型推理优化</div>
   <svg viewBox="0 0 680 300" aria-hidden="true">${Array.from({length:12},(_,i)=>
     `<path d="M0 ${16+22*i} C220 ${16+22*i} 160 ${270-i*21} 340 ${270-i*21} S520 ${20+i*20} 680 ${20+i*20}" fill="none" stroke="${i===4?'#ad501e':i%3===0?'#16365c':'#7892b1'}" stroke-width="${i===4?3:1.4}"/>`).join('')}</svg>
-  <div class="credit">基于哈佛 CS2680 的中文实践教程<br>独立编写　·　v0.2.0</div>
+  <div class="credit">基于哈佛 CS2680 的中文实践教程<br>社区共建　·　v0.1.1</div>
   <a href="#contents">阅读指南</a>　 /　 <a href="#guide">课程地图</a>　 /　 <a href="#chapter-24-section-5">综合项目</a>　 /　 <a href="#study">学习计划</a>　 /　 <a href="#atlas">术语与论文</a>
 </section>`;
 const toc = '<section class="paper-toc"><h1>全书目录</h1>' +

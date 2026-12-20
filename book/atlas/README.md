@@ -55,4 +55,4 @@
 | [Kwon 等，PagedAttention](https://arxiv.org/abs/2309.06180) | 哪些物理块能让多个分支共享？ | 20.4 |
 | [Frantar 等，GPTQ](https://arxiv.org/abs/2210.17323) | 为什么用输入样本衡量量化误差？ | 22.5 |
 
-本教材依据哈佛 CS2680 课序独立编写。新增实验、中文示意图、手算例及学习计划由本项目设计。原课要求以[哈佛课程主页](https://cs2680.seas.harvard.edu/)为准，Datawhale 延伸阅读在涉及相应概念的段落单独注明。
+本教程按哈佛 CS2680 课序组织，欢迎你[参与共建](https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md)，一起完善实验、图解与学习计划。原课要求以[哈佛课程主页](https://cs2680.seas.harvard.edu/)为准，Datawhale 延伸阅读在涉及相应概念的段落单独注明。
