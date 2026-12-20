@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -228,7 +225,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/3_agent_use_2.pdf#page=26">原课 PDF 第 26–30 页</a></p>
 </blockquote>
 <h2 id="section-2">3.2 从一条委派追到文件内容</h2>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">两层调用的首轮记录</a>，搜索 <code>call-reader</code>。首次出现时它标识父任务；随后读取事件把它列为父调用。再搜索 <code>call-read</code>，这次找到的是同一次 Read 的请求与返回。最后分别用“谁委派的”和“哪次读取完成了”给这两个字段写图例。</p>
 <figure><img src="assets/fig-03-2.png" alt="把一条委派扩展成两支">
 <figcaption><strong>图 3.2　把一条委派扩展成两支。</strong> 即使乙先返回，Read 的父调用编号仍指向乙。左右表示调用层级，纵向顺序不表示完成时间。</figcaption></figure>
 <table>

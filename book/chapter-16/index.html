@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -220,7 +217,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>主机调用只耗时 0.1 毫秒，用户却等了 9 毫秒。对齐主机、设备与请求时间线，定位真正占时的区间。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 16</code></p>
 <h2 id="section-1">16.1 给异步操作找完成信号</h2>
-<p>作业 1 里一个工具请求先到、结果后到。若前端在发送后立刻显示成功，界面会短暂展示一个尚未证实的结论。取<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数轨迹</a>中的三次并行读取，分别记录其请求和返回。只有收到与自身 ID 匹配的结果，才更新那一项。</p>
+<p>作业 1 里一个工具请求先到、结果后到。若前端在发送后立刻显示成功，界面会短暂展示一个尚未证实的结论。取<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数轨迹</a>中的三次并行读取，分别记录其请求和返回。只有收到与自身 ID 匹配的结果，才更新那一项。</p>
 <p>给一段运行增加独立验收：记录模型产生的状态，再记录外部系统实际观察到的状态。对于写文件的工具，后者可以是差异和测试；对于 GPU 计算，后者需要等待该段工作真正结束。这个类比不要求两者有相同的内部实现。</p>
 <p>给自己一道乱序输入题。依次收到「请求 A、请求 B、B 成功、A 失败」，在第三个事件后暂停。此时页面应显示 A 仍在等待、B 已完成。若按消息先来后到把首个结果交给最早请求，这一帧就会显示相反的结论。</p>
 <blockquote>

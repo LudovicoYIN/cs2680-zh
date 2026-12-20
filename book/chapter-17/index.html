@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -222,7 +219,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>两个槽位处理三个请求，第三个请求何时能开始？先排时间表，再计算缓存如何分块、映射和释放。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 17</code></p>
 <h2 id="section-1">17.1 分母是一个请求，还是整个批次？</h2>
-<p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
+<p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡实测</a>，固定 workers＝2。单槽输出 1,047 词元，用时 25.256 秒；双槽也是 1,047 词元，用时 15.361 秒。用词元总数除以整批墙钟时间，分别得到约 41.46 和 68.16 词元/秒。这里的分子是所有请求的输出总和。</p>
 <p>再固定双槽配置，在一个与两个客户端之间比较首个可见输出的中位时间，约 0.278 秒和 0.522 秒。现在变的是到达负载，不是设备槽数。把两个对照各写成一句话：一句回答“扩槽后的整批吞吐”，另一句回答“增加负载后用户等多久”。混用两组条件，会得到貌似矛盾的结论。</p>
 <p><strong>在原观察台加第二个指标。</strong> 在 <code>work.py</code> 加入下面的函数，并把 <code>metrics</code> 的返回行改为 <code>return [first_visible(run), throughput(run)]</code>。</p>
 <pre><code class="language-python">def throughput(run):

@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -223,7 +220,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 24</code></p>
 <h2 id="section-1">24.1 海报标题能回答哪个问题？</h2>
 <p>“我们搭建了一台推理服务”说明做了什么，观众仍不知道为什么值得看。选一个有观测边界的问题，例如“在双客户端提交相同四个请求时，多开一个槽能否缩短最后一个请求结束前的等待？”在海报上放输入、配置、指标、结果各一行。有了这些限定，别人才能用不同硬件复验同一种判断。</p>
-<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，固定模型和四道任务，仅改变服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
+<p>取<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">单卡原始记录</a>，固定模型和四道任务，仅改变服务槽数。再标出每组正确数和首个可见输出的中位时间。如果有人拿单客户端数据替换其中一行，你应当能指出混入了第二个变量。</p>
 <p><strong>动手</strong>　可以请同伴从<a href="../tryout/index.html">独立试读单</a>挑一道换数据的题，由你现场解释。先为海报选一个具体问题，例如“同一套系统在两类任务上各完成几题”。给两轮各留一行，暂时遮住结论，先写清分母和单位。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf#page=2">原课展示安排</a>和<a href="https://cs2680.seas.harvard.edu/project">期末项目要求</a></p>
@@ -240,7 +237,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/project">期末演示要求</a>；以下流程为教材练习</p>
 </blockquote>
 <h2 id="section-3">24.3 读懂一份双轮成绩，再写自己的局限</h2>
-<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
+<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">双轮实测</a>，先读 run_identity。同一模型进程与冻结提交包下，系统题 1/4、最后交卷用 638 秒；仓库题 4/5、用 693 秒。再逐题看 pytest_counts：会议排程运行并通过 3 项检查，另三道系统题在评分依赖准备阶段没有得到测试结果。你可以报告宿主给出的整轮分数；要说某个实现在哪条断言上失败，还需要实际执行那条断言。</p>
 <p>等概率抽一道题，通过率为 <code>(1 + 4) / (4 + 5) = 55.6%</code>。若先等概率选题型、再从中抽题，通过率为 <code>(1/4 + 4/5) / 2 = 52.5%</code>。报告汇总数时写明抽样方式。</p>
 <figure><img src="assets/fig-24-2.png" alt="同一批九道题，两种汇总">
 <figcaption><strong>图 24.2　同一批九道题，两种汇总。</strong> 左图深色表示通过。按题抽样时仓库题占 5/9，按题型抽样时两类各占一半。</figcaption></figure>

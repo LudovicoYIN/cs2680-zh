@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -219,7 +216,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>“双槽快了六成”在哪种负载下成立？用同一台 3090 的四请求记录，分别比较单客户端与双客户端。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 21</code></p>
 <h2 id="section-1">21.1 先证明请求走到了哪台服务</h2>
-<p>在<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
+<p>在<a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 记录</a>中找版本、模型、计算精度、上下文上限，再找一条完整的算术请求。17×23＝391 可以手工验证。看到端口监听只证明进程启动，看见带用量和时延的正确答案才说明一次端到端请求跑通。</p>
 <p>制作一张实验卡：硬件、模型权重、引擎、服务参数、测量入口。将原生 SGLang 的 4B 实验与 27B 模型的课程批次分开填写。若一张表把前者的引擎名和后者的分数拼在同一行，就暗示运行过实际不存在的组合。</p>
 <p>用代码核对一次服务的身份。模型目录、服务声明和真实返回一起保存在同一份记录里。</p>
 <pre><code class="language-python">import json
@@ -285,7 +282,7 @@ for config in json.loads(p.read_text(encoding=&quot;utf-8&quot;))[&quot;study&qu
 <p>课程出处　<a href="../guide/index.html#lesson-21">第 21 讲资料</a> · 单卡并发对照</p>
 </blockquote>
 <h2 id="section-3">21.3 留下可以被推翻的性能结论</h2>
-<p>从<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">二十题的成对汇总</a>挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。</p>
+<p>从<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">二十题的成对汇总</a>挑一条同题记录。写清配置、任务标识、双方通过与否、各自用时。再读 tasks_faster 与 lost：候选在 16 题上更快，同时丢了基线原先能通过的两题。报告整批变化时要能追溯到这些单题。</p>
 <figure><img src="assets/fig-21-3.png" alt="二十题逐题配对">
 <figcaption><strong>图 21.3　二十题逐题配对。</strong> 零线上方表示候选更快，斜纹标出基线通过而候选失败的两题。判断是否部署时需要同时看速度与通过集合。</figcaption></figure>
 <p>给听众一个复验动作：固定两套输入，只改变解码配置，再运行同题并记录第一次工具选择和补丁指纹。如果轨迹开始分叉，可以缩小复盘范围；新的一次运行也可能不同。不要把一次实测中的关联写成有关全部模型或全部 GPU 的承诺。</p>

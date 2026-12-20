@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -221,14 +218,14 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <h2 id="section-1">5.1 从观众的问题倒排演示</h2>
 <p>“界面会显示工具”无法让观众辨别真实执行和静态示意。准备一份只有你知道新编号的文件，请智能体读取。演示时先让观众看见工具处于等待状态，再打开返回值，最后比较回复与本地文件。旧录像可以演示操作顺序，重新抽取的编号可以检验一次新运行。</p>
 <p>对照<a href="https://cs2680.seas.harvard.edu/assignments/assignment1">原题</a>的七项页面能力，在自己画的观察台上标出请求输入、实时轨迹、工具结果、状态、续聊、运行统计和调用树分别在哪里。一个“已完成”标签无法同时表示每个工具和整轮会话，最好分别画出来。</p>
-<p>手边没有模型账号也能先排好画面。打开随书<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
+<p>手边没有模型账号也能先排好画面。打开随书<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮事件记录</a>，先展示 Read 请求和匹配的工具结果，遮住最终回复。问旁边的人“现在能说文件已读到了吗？”让他指出依据，再揭开最终回复。如果他只能指向最后一句话，下一次演示应把工具结果展开得早一点。</p>
 <p><strong>动手</strong>　在完整录像开头先问观众“编号从哪里来”。从 1 开始编号，把事件里的 result_for 和这次读取的 ID 对照，只在首次匹配时记下行号。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/vibe-vibe/blob/f2e121d9b6c689c0e682921df60d73e279c5e316/docs/Advanced/03-prd-doc-driven/03-prd-template-guide.md#%E9%A1%B5%E9%9D%A2%E5%8E%9F%E5%9E%8B%E4%B8%8E%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E">Datawhale《Vibe Vibe》第 3.3 节〈页面原型与交互说明〉</a>示范怎样描述用户操作和页面反馈。试给观察台画两个瞬间：读取请求刚发出时显示什么，工具回执到达后又改变什么？</p>
 <blockquote>
 <p>课程出处　<a href="../guide/index.html#lesson-05">第 5 讲资料</a> · 作业 1 原题与录像</p>
 </blockquote>
 <h2 id="section-2">5.2 把失败也放进演示</h2>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>。终端结果携带错误标志，正文里出现 401；一个仅用事件名称或子类型判成功的页面会误报。请先写下你预计观众看到的两个状态，再看<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/cli-failure.json">浏览器结果</a>。页面报告失败，用户还能开始下一次运行。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/cli-failure.jsonl">失败记录</a>。终端结果携带错误标志，正文里出现 401；一个仅用事件名称或子类型判成功的页面会误报。请先写下你预计观众看到的两个状态，再看<a href="../../coursework/assignments/01-mads-lens/results/cli-failure.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/cli-failure.json">浏览器结果</a>。页面报告失败，用户还能开始下一次运行。</p>
 <figure><img src="assets/fig-05-2.png" alt="同一条鉴权失败记录的两种判读">
 <figcaption><strong>图 5.1　同一条鉴权失败记录的两种判读。</strong> result 标记一轮结束，成功与否要继续核对错误字段。</figcaption></figure>
 <p>保留文件回执、删去委派回执，或反过来剪辑。两版录像各自能证明什么？</p>
@@ -265,7 +262,7 @@ python3 book/chapter-01/workshop/observe.py --reference --tree my-course/ch03.py
 <p>课程出处　<a href="../guide/index.html#lesson-05">第 5 讲资料</a> · 作业 1 实验复盘</p>
 </blockquote>
 <h2 id="section-3">5.3 用三句话完成自己的分享</h2>
-<p>从<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实际录像</a>选一个具体时刻，按“我原来预期什么、观察到什么、下次会怎样改”组织说明。可选例子是模型修改源码后，自己的测试命令等待授权，最终由独立终端完成四项检查。分清谁写代码、谁验证，观众才能复做。</p>
+<p>从<a href="../../coursework/assignments/01-mads-lens/results/lesson-full.mp4" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/lesson-full.mp4">实际录像</a>选一个具体时刻，按“我原来预期什么、观察到什么、下次会怎样改”组织说明。可选例子是模型修改源码后，自己的测试命令等待授权，最终由独立终端完成四项检查。分清谁写代码、谁验证，观众才能复做。</p>
 <p>把“我演示成功了”换成一句能被观众复查的话。例如：“父任务请子任务读文件，子任务返回了编号；请看事件树中该次 Read 的返回值。”接着把录像暂停在工具刚发出的那一帧。此时这句话的后半还没有证据，往后播放直到返回出现，再说出口。</p>
 <p>给自己一道变式：若只能给接手人一张截图和一个文件，你会交哪一个文件？要验证父子关系，选带调用 ID 的事件流；要验证修复是否过关，选独立测试记录。两种主张需要不同证据。下一章从一次父子调用继续走向多角色系统的总体设计。</p>
 <p><strong>动手</strong>　完整首轮的两个暂停点应落在第 4、6 行。用“我想验证什么、请看哪条记录、还缺什么证据”各说一句，并把解说词留给下一位演示者。在根目录运行 <code>python3 book/practice/run.py check 05</code> 核对本章样本。</p>

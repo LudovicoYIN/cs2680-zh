@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -283,7 +280,7 @@ for length in (4096, 8192):
 </blockquote>
 <h2 id="section-3">20.3 省容量的三种办法，各丢了什么？</h2>
 <p>限制滑动窗口只保留最近若干位置，直接改变能关注的历史范围；共享 KV 头改变每位置要保存的数据份数；把缓存元素改用更低精度，则改变数值表示和读写成本。它们沿容量算式的不同维度生效，不能用一个“缓存开关”概括。</p>
-<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
+<p>为“找出对话开头给出的编号”设计测试。随输入长度增加，在窗口边界前后重复提问，检查早期信息是否仍可用。为低精度方案另加输出一致性或任务评分测试。短文本算术全部通过也无法覆盖长上下文检索。对照<a href="../../coursework/assignments/04-mads-serve/results/prefix.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/prefix.json">前缀复用的实测</a>：它测相同输入开头能否省去重算，与改变模型可见历史是两件事。</p>
 <p>纸上做一次窗口边界测试：四个历史位置依次为「红、甲、乙、丙」，假设下一次查询只允许直接看最近三个历史位置。此时直接可见的是甲、乙、丙。把“红”移到倒数第二位再测，才能区分位置超出窗口和模型本来就没能答对两种原因。真实多层模型还可能通过其他位置间接保留信息。</p>
 <p><strong>动手</strong>　加入另一条长度 8192 的独立序列，两条合计应为 1536 MiB。给结果写上“无前缀共享、未计分配碎片”的前提，再讨论滑动窗口会改变公式的哪一项。在根目录运行 <code>python3 book/practice/run.py check 20</code> 核对本章样本。</p>
 <blockquote>

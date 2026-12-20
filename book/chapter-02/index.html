@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -217,7 +214,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <a href="#practice">章末练习</a><div class="resources"><strong>本讲资料</strong><a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf">原课 PDF</a> · <a href="https://cs2680.seas.harvard.edu/readings/sep-09">阅读</a></div></nav>
 <main id="main"><h1>第 2 章　从终端读懂 Claude Code 的工作循环</h1>
 <p>原课 9 月 9 日 · <a href="../guide/index.html#lesson-02">课件与阅读</a> · <a href="../guide/index.html#project-1">项目 1</a></p>
-<p>同一终端可以交错处理多个会话。用会话标识恢复轮次，用调用编号配对请求与结果。随书记录可离线回放，接入模型见<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md">实验环境</a>。</p>
+<p>同一终端可以交错处理多个会话。用会话标识恢复轮次，用调用编号配对请求与结果。随书记录可离线回放，接入模型见<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/README.md">实验环境</a>。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 02</code></p>
 <h2 id="section-1">2.1 模型第一眼能看到什么？</h2>
 <p>打开一个有百个文件的目录，问“项目里如何计算中位数”。模型收到任务说明、已有上下文和工具定义；文件内容要经过读取才能进入这次推理。先把你期望看到的第一条动作写下来。知道文件名时可直接读取；只知道函数名时，搜索能先把候选路径缩小。</p>
@@ -247,13 +244,13 @@ print(answer, [row[&quot;ok&quot;] for row in log])
 assert run({})[0] == &quot;读取预算已用完&quot;
 </code></pre>
 <p>输出为 <code>中位数在第 8 行 [False, True]</code>。第一次错误改变了第二次动作。把文件移到 <code>report.py</code>，日志应只剩一次成功；把预算改为 1，仍用原目录，循环会在第二次读取前停下。最后试一个空文件。判断成功用的是路径是否存在，空字符串也能成为合法回执。</p>
-<p>看<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
+<p>看<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复记录</a>的开头。前两次读取用了错误目录，工具返回权限错误。后来对练习目录下源码和测试的读取成功了。试着只保留模型发出的请求：你知道它打算读什么，却失去了判断“它实际上读到了什么”的依据。画观察台时，一条请求要预留一格给稍后返回的结果。</p>
 <p><strong>延伸阅读</strong>　<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#922-%E4%B8%8A%E4%B8%8B%E6%96%87%E6%A3%80%E7%B4%A2%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%8F%E6%90%9C%E7%B4%A2">Datawhale《Hello-Agents》第 9.2.2 节</a>讨论智能体怎样在运行中查找资料。对照首轮记录，指出文件路径和文件内容分别在什么时候进入上下文。</p>
 <blockquote>
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/2_agent_use_1.pdf#page=6">原课 PDF 第 6–10 页</a></p>
 </blockquote>
 <h2 id="section-2">2.2 把终端输出变成一轮可恢复的对话</h2>
-<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
+<p>JSONL 是一种逐行保存事件的文本格式，一行就是一个完整的 JSON 对象。先分清三类事件：模型请求工具、工具返回结果、整轮结束。若手边只有阅读包，可以直接从本节的两份 JSONL 开始。想亲自录一轮，在练习目录新建 README.md，写入任意新编号。有课程登录环境时运行下面的命令，将输出写入文件。无账号时用<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">首轮</a>与<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">追问记录</a>代替现场生成，先看最后一行。</p>
 <p><strong>在两轮之间插入另一个用户的请求。</strong> 用三条教学记录模拟两个终端交替工作。甲的追问没有调用工具，这一轮也得留在时间线上。</p>
 <figure><img src="assets/fig-02-2.png" alt="三个轮次按会话分组">
 <figcaption><strong>图 2.2　三个轮次按会话分组。</strong> 计数为零的追问仍占一轮；删去它会漏掉甲的第二次交互。</figcaption></figure>

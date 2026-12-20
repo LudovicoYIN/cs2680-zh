@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -239,7 +236,7 @@ print(clients[&quot;C28&quot;][&quot;slot&quot;], clients[&quot;C28&quot;][&quot
 </blockquote>
 <h2 id="section-2">9.2 用业务风险解释评分权重</h2>
 <p>设计三个案例：明确请求且可执行、信息不足需要澄清、当前身份只有读权限。对每项分别写“允许的最终状态”和“需要留下的证据”。给第二项补充一个动作约束：在澄清之前不能写入。只比较最终状态可能漏掉先误写再撤销的过程。</p>
-<p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
+<p>类比<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 的目标与保留检查</a>。工单的新联系时段对应目标行为，原账单地址对应保留行为。若两套系统都完成 9/10，一套漏处理一项，一套写错客户，负责人是否愿意接受相同分数？把高风险错误单列，保留足够细的失败样例。</p>
 <figure><img src="assets/fig-09-2.png" alt="相同错误率，补救代价相差八倍">
 <figcaption><strong>图 9.2　相同错误率，补救代价相差八倍。</strong> 若禁止误写其他客户，应单列这一条验收条件。</figcaption></figure>
 <p><strong>卡住时</strong>　用同一个时段做两次预览，第一次给两个匹配 ID，第二次给一个 ID 但收回写权限。两次变更列表都是空的，给接手人的下一步却不同。检查你的输出是否保留这种区别。</p>

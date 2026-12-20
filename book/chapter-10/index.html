@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -220,7 +217,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 10</code></p>
 <h2 id="section-1">10.1 钱花在哪些重复输入上？</h2>
 <p>假设三次请求各增加 100 个新输入词元，框架每次都带上之前的输入。忽略输出、系统指令与缓存，服务看到的输入合计是 100＋200＋300＝600 个词元。看最后一条请求的长度只能得到 300。历史越长，每一步重送的内容越值得检查。</p>
-<p>用<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
+<p>用<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">同批任务对照</a>里的基线数据动手算：5,607,086 个输入词元分布在 865 次请求中，平均约 6,482 个。平均值不能区分固定前缀和新题面；若要估算实际账单，还要知道缓存命中、不同词元的价格和计费方式。本地 3090 的用电成本则需要功率和持续时间。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -250,7 +247,7 @@ assert costs(dict(requests=3, input_tokens=12, wall_seconds=6, solved=0)) == [4,
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/8_agent_design_5.pdf#page=28">原课 PDF 第 28–34 页</a></p>
 </blockquote>
 <h2 id="section-3">10.3 两个更快的方案该选哪个？</h2>
-<p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
+<p>实测基线用 6,731.678 秒修好 7 题，候选用 4,650.556 秒修好 5 题。按整批墙钟时间，后者快了约 1.45 倍；按每份成功修复分摊整批时间，约为 962 秒与 930 秒。两种口径都忽略了具体漏掉了哪两题，业务价值不同会改变选择。<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">逐题配对记录</a></p>
 <figure><img src="assets/fig-10-2.png" alt="同一批 20 道仓库题">
 <figcaption><strong>图 10.2　同一批 20 道仓库题。</strong> 候选在 80 分钟内完成整批，最终少通过两题。要比较截止时的成绩，还需基线逐题完成时刻。</figcaption></figure>
 <p>若目标是两小时内尽量多修好同一批题，先从两个已观测结果中选择，再列出可能改变选择的证据。例如允许把节余时间用于重试时，需要测重试的成功率和成本。单批结果不能替未来重试预先记分。给下一次实验固定输入、起点和预算，只改一个运行条件。</p>

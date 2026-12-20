@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -219,7 +216,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>从作业 3 的三条 OpenLibrary 轨迹中，区分首次编辑、累计输入和最终得分。分享课原件加密，本章使用随书实验。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 14</code></p>
 <h2 id="section-1">14.1 把无效循环从日志里挑出来</h2>
-<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
+<p>智能体读了 30 次文件，你会再给它十轮，还是先检查有没有任何一次修改成功？在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-trace-costs.json">工具轨迹统计</a>中找 tools_only。32 次请求、30 次读取，首次成功编辑为空，停止原因是达到轮数上限。输入 218,854 词元，输出只有 1,447。现在问“模型懒得写代码”还太早：需要查它是否找到正确文件、是否发出了可解析的编辑、编辑工具是否执行。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 
@@ -246,7 +243,7 @@ for name, run in json.loads(path.read_text(encoding=&quot;utf-8&quot;)).items():
 <p>课程出处　<a href="../guide/index.html#lesson-14">第 14 讲资料</a> · 作业 3 的结构化编辑对照</p>
 </blockquote>
 <h2 id="section-3">14.3 给同学一张能复验的结果卡</h2>
-<p>请不看总结，读取<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
+<p>请不看总结，读取<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三份归档候选的判分</a>，自己用 total 减 failed。结果按提交顺序为 4、0、4 项通过。第三份与第一份指纹一致，说明较好候选已恢复；三次整题仍均未通过。这里的调度器重放直接使用归档补丁，不包含三次新的推理。</p>
 <p>用“做了什么改动、直接测到什么、还需要测什么”写三句话。检查别人能否只凭你给的指纹在结果文件里找到同一份候选。以此作为分享结束条件，比展示一长串工具日志更容易让听众复核。</p>
 <p><strong>动手</strong>　为演示卡写上“第 4 轮，累计 8492 个输入词元”，旁边留一格给最终评分。若全部缺失，卡片返回 None，并说明你会去查哪类工具记录。在根目录运行 <code>python3 book/practice/run.py check 14</code> 核对本章样本。</p>
 <blockquote>

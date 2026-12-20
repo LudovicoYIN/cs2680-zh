@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -217,13 +214,13 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <main id="main"><h1>换一份记录，你还能解释吗？</h1>
 <p>这张试读单供学过第 1、12、21 章的读者独立完成。三个问题分别换了日志、请求和负载。第一次作答时先收起参考解答，保留原答案，再用随书记录核对。纸上可用计算器，网页可离线打开。</p>
 <h2 id="section-1">第一题　工具返回了，可是读到了吗？</h2>
-<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
+<p>同伴看见一次 Read 紧跟着 tool_result，准备在演示里说“第一次已经读到了源码”。打开<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数修复的 16 行记录</a>，按行号找证据。第 1、2 行各发出一次读取，第 3、4 行各有一条返回。向后还有三次读取。</p>
 <p>写下你的判断、能支持它的回执行号和 ID。再找到第一次真正返回 report.py 源码的回执，用一个字段将它连回请求。如果只能看到最初四行，你敢把源码内容写进演示词吗？</p>
 <h2 id="section-2">第二题　同一张卡上的另一只秒表</h2>
-<p>从<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
+<p>从<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">四请求实验档案</a>的 request_records 找到 parallel2、两个客户端、offset 为 21 的那条请求。它的 first_visible_s 约为 0.437993 秒，wall_s 约为 7.510851 秒。</p>
 <p>用户第一次看到输出后还等了多少毫秒？请保留到整数，并写出算式。有人据此说“GPU 单步生成花了这么久”，你会要求他补哪一项测量？</p>
 <h2 id="section-3">第三题　吞吐变高，首词也一定更早吗？</h2>
-<p>这次用 <a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
+<p>这次用 <a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">4B 原生服务的随机词元基准</a>。每轮完成 8 个请求，各输出 16 个词元。下表摘自 benchmarks；最后一轮重新使用并发上限 1。</p>
 <table>
 <thead>
 <tr>

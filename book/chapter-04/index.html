@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -220,7 +217,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>输入 2、4、16、8，延迟报告给出中位数 8。正确值为 6。用一条失败测试定位下标错误，再验证修复是否保留原有行为。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 04</code></p>
 <h2 id="section-1">4.1 从错误现象找到读文件的位置</h2>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/latency-exercise/report.py" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/latency-exercise/report.py">中位数练习</a>。已知函数名时，精确查找 <code>median_seconds</code> 很便宜；只知道“偶数个观测值算错了”时，测试名和失败断言更有辨识度。语义搜索能给出候选位置，但要把候选变成证据，还需要读定义和调用处。</p>
 <p>在仓库根目录运行 <code>rg -n 'median_seconds' coursework/assignments/01-mads-lens/latency-exercise</code>。电脑上没有 rg 时，在编辑器里打开该练习目录，用全局搜索查同一个函数名。把结果分成定义、生产代码调用、测试调用，再决定先读哪两行。用输入 2、4、16、8 验算：排序后中间两项是 4 和 8。若程序返回 8，你现在有了一个小到可以手算的失败用例。</p>
 <figure><img src="assets/fig-04-1.png" alt="偶数样本的两个中点">
 <figcaption><strong>图 4.1　偶数样本的两个中点。</strong> 长度除以 2 取整得到下标 2；直接取该项会漏掉左邻的 4。数据来自中位数练习。</figcaption></figure>
@@ -240,7 +237,7 @@ for sample, expected in [([9, 1, 3], 3), ([9, 3, 1, 3], 3), ([9, 5, 1, 3], 4)]:
     print(expected, actual, actual == expected)
 </code></pre>
 <p>三行末尾依次为 True、True、False。第二组长度为偶数，中间却恰好都是 3。第三组把两个中点分开，才让“总取右边”暴露出来。再给自己的修复版加一条空列表测试，按练习接口应返回 <code>None</code>。</p>
-<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
+<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">编辑轨迹</a>里 Edit 的输入，指出哪段旧代码帮助工具定位。随后找对应结果。再看 Bash：文件修改成功，运行测试仍可能需要单独授权。写一个验收句时为两者分别标状态，并说明哪条新的观察才能证明修复有效。</p>
 <p><strong>自己复现一次。</strong> 复制整个 <code>latency-exercise</code> 文件夹，进入副本，运行 <code>python3 -m unittest -v test_report</code>（Windows 用 <code>py</code> 替换 <code>python3</code>）。初次应该有 3 项通过，只有 <code>test_even</code> 失败，输出显示 <code>8 != 6</code>。若提示找不到测试模块，检查终端当前目录下能否看到 <code>test_report.py</code>。</p>
 <p>在副本的 <code>report.py</code> 里保留空输入检查，把最后一行 <code>return values[len(values) // 2]</code> 换成下面四行。先预测四项各自的结果，再运行同一条测试命令。</p>
 <pre><code class="language-text">    middle = len(values) // 2
@@ -258,7 +255,7 @@ for sample, expected in [([9, 1, 3], 3), ([9, 3, 1, 3], 3), ([9, 5, 1, 3], 4)]:
 <p>设想一个工具吐出两千行测试输出，真正有用的是失败测试名、断言、文件位置和最后的退出状态。把这四项连同可回读的完整日志位置留下，下一轮就能定位。若只保留“测试有问题”，模型会丢失下一步需要的线索；若原样堆入每次输出，同一噪声会在以后多轮重复付费。</p>
 <figure><img src="assets/fig-04-2.png" alt="从测试日志提取交接信息">
 <figcaption><strong>图 4.2　从测试日志提取交接信息。</strong> 保留输入、预期值、函数位置和验证结果，接手人就能重放故障。</figcaption></figure>
-<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
+<p>把<a href="../../coursework/assignments/01-mads-lens/results/latency-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-tests.json">独立测试结果</a>压成三句话，分别描述原行为、修改后行为和仍未覆盖的情况。让另一位读者只凭摘要回答“哪个输入原来返回了 8”。答不出来，说明摘要裁掉了关键证据。</p>
 <p><strong>动手</strong>　给接手的人写一条精简记录，包含旧输出 8、新输出 6 和对应测试。再换成中间两数相同的输入，解释为什么只测这一组发现不了原错误。在根目录运行 <code>python3 book/practice/run.py check 04</code> 核对本章样本。</p>
 <p><strong>延伸阅读</strong>　在<a href="https://github.com/datawhalechina/hello-agents/blob/c52b39dc875ca67b973dfbb3ffa8b9b675654e77/docs/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B.md#923-%E9%9D%A2%E5%90%91%E9%95%BF%E6%97%B6%E7%A8%8B%E4%BB%BB%E5%8A%A1%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B">Datawhale《Hello-Agents》第 9.2.3 节</a>中可以读到长任务的上下文压缩方法。用本章的三句话摘要试一遍：压缩前后，读者都能找出原来返回 8 的输入吗？</p>
 <blockquote>

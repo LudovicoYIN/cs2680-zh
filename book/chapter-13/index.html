@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -279,7 +276,7 @@ print(traffic, round(intensity, 4), round(min(100, 1 * intensity), 4))
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf#page=13">原课 PDF 第 13–20 页</a></p>
 </blockquote>
 <h2 id="section-3">13.3 一张 3090 实际还有多少空间？</h2>
-<p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
+<p>打开<a href="../../coursework/assignments/04-mads-serve/results/engine-profiles-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/engine-profiles-3090.json">服务配置测量</a>，找 baseline 的 before 与 loaded。总显存 24,576 MiB，装载后全卡已用 16,817 MiB，采样时剩 7,759 MiB。启动前已用 517 MiB；若问“启动造成的已用差值”，应算 16,300 MiB。这两个减法回答不同的问题。</p>
 <figure><img src="assets/fig-13-2.png" alt="RTX 3090 的三次显存快照">
 <figcaption><strong>图 13.3　RTX 3090 的三次显存快照。</strong> 基线加载前后相差 16,300 MiB；双槽与基线的加载后差值为 1,174 MiB，包含运行时分配。</figcaption></figure>
 <p>再查 parallel2：装载后为 17,991 MiB。两种配置的快照相差 1,174 MiB。它包含运行时分配差异，不能直接当成第二个请求永远固定占用的 KV 大小。若要检验 KV 随长度增长，应固定模型与槽数，逐档改变上下文，在相同运行阶段采样并记录。</p>

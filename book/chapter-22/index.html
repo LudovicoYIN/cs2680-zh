@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -238,7 +235,7 @@ print(codes, restored)
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf#page=9">原课 PDF 第 9–21 页</a></p>
 </blockquote>
 <h2 id="section-2">22.2 文件大小与运行时显存差多少？</h2>
-<p>在<a href="../../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
+<p>在<a href="../../coursework/assignments/02-mads-loop/results/course-model-probe.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/results/course-model-probe.json">权重与调用记录</a>中，Q4_K_M 的 GGUF 文件为 20,542,732,576 字节，约 19.13 GiB。粗估 350 亿参数、每参数 4 位，单纯打包整数约 17.5 GB。两者的单位和假设都不同；量化格式还有分组信息、元数据和不同精度张量，不能从名称推出每个字节如何分配。</p>
 <p>即使文件能放入 24 GiB，模型运行时仍要容纳 KV、工作缓冲和框架开销。先记录空闲与加载后的全卡显存，再在相同上下文上限发一个真实请求。若失败发生在长输入时，不能只用磁盘上的文件大小解释。优先分开记录加载失败和推理过程中分配失败。</p>
 <p>把文件大小除以两个不同的单位：用十进制十亿字节算约 20.54 GB，用 1,073,741,824 字节算约 19.13 GiB。同一个文件在两个工具里显示出不同的数字，先核对单位再排查权重版本。</p>
 <p><strong>卡住时</strong>　把 9 移到单独一组后，逐组重算尺度。如果恢复结果毫无变化，查是否仍在全体权重上只取了一次最大绝对值。再加入全零组，确认恢复结果是零而不会发生除零。</p>
