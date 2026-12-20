@@ -1,4 +1,4 @@
-![CS2680 现代 AI 系统中文实践教程封面，工具调用树与 GPU 示意图](book/assets/cover.webp)
+![从零构建现代 AI 系统 · 社区共建中文实践教程](book/assets/cover.svg)
 
 # CS2680 现代 AI 系统中文实践教程
 
