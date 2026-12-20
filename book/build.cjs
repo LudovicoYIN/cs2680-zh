@@ -273,15 +273,10 @@ function printArticle(directory, md, tokens) {
 
 const directories = [__dirname, ...['guide', ...chapterDirs, 'tryout', 'study', 'atlas'].map(name => path.join(__dirname, name))];
 const articles = directories.map(render);
-const titlePage = `<section class="title-page">
-  <div class="edition">CS 2680　　 /　　 SYSTEMS　　 ·　　 0.1.1</div>
-  <div class="book-title">从零构建现代 AI 系统</div>
-  <div class="subtitle">从智能体到大模型推理优化</div>
-  <svg viewBox="0 0 680 300" aria-hidden="true">${Array.from({length:12},(_,i)=>
-    `<path d="M0 ${16+22*i} C220 ${16+22*i} 160 ${270-i*21} 340 ${270-i*21} S520 ${20+i*20} 680 ${20+i*20}" fill="none" stroke="${i===4?'#ad501e':i%3===0?'#16365c':'#7892b1'}" stroke-width="${i===4?3:1.4}"/>`).join('')}</svg>
-  <div class="credit">基于哈佛 CS2680 的中文实践教程<br>社区共建　·　v0.1.1</div>
-  <a href="#contents">阅读指南</a>　 /　 <a href="#guide">课程地图</a>　 /　 <a href="#chapter-24-section-5">综合项目</a>　 /　 <a href="#study">学习计划</a>　 /　 <a href="#atlas">术语与论文</a>
-</section>`;
+const drawCover = require('./reader/cover.cjs');
+fs.mkdirSync(path.join(__dirname, 'assets'), {recursive:true});
+fs.writeFileSync(path.join(__dirname,'assets/cover.svg'),drawCover(true));
+const titlePage = `<section class="title-page">${drawCover()}</section>`;
 const toc = '<section class="paper-toc"><h1>全书目录</h1>' +
   chapterDirs.map((name,i) => {
     const label = catalog.find(([, , url])=>url===name+'/index.html#main')[0].split('　').slice(1).join('　');

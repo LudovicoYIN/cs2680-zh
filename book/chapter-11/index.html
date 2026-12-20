@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -228,7 +225,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/readings/oct-14">本讲指定阅读</a> · 指定阅读与防御性设计练习</p>
 </blockquote>
 <h2 id="section-2">11.2 一个工具失败，整项任务怎样结束？</h2>
-<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
+<p>读<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">中位数运行节选</a>。Edit 成功之后，测试命令需要批准。此时合适的状态是“已修改，测试待验证”。如果污染工作区的风险较高，可以保留补丁、在隔离的临时副本执行允许的检查，让人核对结果后再决定采用。</p>
 <figure><img src="assets/fig-11-2.png" alt="读表时先查授权，再查执行回执">
 <figcaption><strong>图 11.2　读表时先查授权，再查执行回执。</strong> 右下角两格需要核查日志，直接重试可能重复写入。</figcaption></figure>
 <p>“授权异常”说明两份记录冲突。可能是授权事件丢失、回执配错，也可能真的发生了越权调用。若操作是追加一行，先查文件中是否已有本次记录，防止二次写入。</p>
@@ -238,7 +235,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 </blockquote>
 <h2 id="section-3">11.3 框架怎样学习，又怎样撤销一次坏改动？</h2>
 <p>设想框架提议把重试次数从一次增加到三次。先把它当成候选配置，在固定任务与预算上比较成功率、额外用量、失败类型，再决定是否启用。若用开发样例挑参数，还要留另一组任务检验泛化。把所有改进写回全局，会使后续对照失去稳定基线。</p>
-<p>对比<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
+<p>对比<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">三次调度评分</a>的候选指纹。把能退回旧候选的办法迁移到框架配置上：保留原版、明确变更、记下回退条件。验收时故意选择效果较差的课堂候选，再恢复到前一个版本并复验。你检查的是恢复能力，而非声称每次新尝试都更好。</p>
 <p>假设有两种更新，甲增加一项格式校验，乙同时更换模型、放宽工具权限并延长预算。即使乙得分更高，也很难判定原因。把更新拆成三个可独立撤销的候选，优先测试不扩大权限的那项。验收表除了成功数，再留一列“超出授权的动作数”。如果这列大于零，先隔离问题并恢复旧版本；把更高得分当成自动启用理由会越过原本的权限边界。</p>
 <p><strong>动手</strong>　选一个等待中的动作和一个失败动作，分别写下接手人要查的第一份记录。把状态单作为回退前的证据，避免重复执行已完成的动作。在根目录运行 <code>python3 book/practice/run.py check 11</code> 核对本章样本。</p>
 <blockquote>

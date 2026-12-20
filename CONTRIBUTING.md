@@ -14,7 +14,7 @@
 
 ## 修改教材或补充实践
 
-1. **找到源文件。** 教材从[分节目录](book/README.md)进入，直接编辑该章的 README。作业步骤和实测记录从[作业索引](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/README.md)进入。修订汉化课件时，先读[课件维护指南](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/doc/AGENTS.md)。
+1. **找到源文件。** 教材从[分节目录](book/README.md)进入，直接编辑该章的 README。作业步骤和实测记录从[作业索引](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/README.md)进入。修订汉化课件时，先读[课件维护指南](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/doc/AGENTS.md)。
 2. **让读者能复验。** 写小节时，从一个具体问题开始，给出可操作的步骤、可观察的结果和判断依据。补充性能数据时，写清硬件、模型、输入和计时口径，链接本次记录。手算示例标明假设条件。
 3. **把引用放在用到它的地方。** 在「课程出处」注明原课讲次、资料链接和 PDF 阅读器页序。在「延伸阅读」写明 Datawhale 教材名和具体小节，链接原文，再用本教程自己的例子说明它怎样帮助读者完成当前练习。第三方原文、图片和代码默认留在原站。
 

@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -247,7 +244,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 </table>
 <p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md">参与共建</a> · <a href="study/index.html">21 天组队学习</a> · <a href="chapter-24/index.html#section-5">Mini AI System 综合项目</a> · <a href="atlas/index.html">术语和论文索引</a></p>
 <h2 id="section-1">如何复现实验</h2>
-<p>离线包解压后打开根目录的 <code>index.html</code>。随书回放和练习只需浏览器与 Python 3.8 以上版本。重跑模型时参见 <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/3090-lab.md">3090 实验环境</a>。课件、原始记录与 Datawhale 延伸阅读列在相关小节，网页中 ↗ 表示联网链接。</p>
+<p>离线包解压后打开根目录的 <code>index.html</code>。随书回放和练习只需浏览器与 Python 3.8 以上版本。重跑模型时参见 <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/3090-lab.md">3090 实验环境</a>。课件、原始记录与 Datawhale 延伸阅读列在相关小节，网页中 ↗ 表示联网链接。</p>
 <p>在同时包含 <code>book/</code> 和 <code>coursework/</code> 的目录打开终端。独立代码段可保存为 <code>practice.py</code> 后运行。下例用第 3 章练习调用树，其他章节替换两位章号即可。Windows 可用 <code>py -3</code> 代替 <code>python3</code>。</p>
 <pre><code class="language-sh">python3 book/practice/run.py start 03
 # 编辑 my-course/ch03.py，在 ch03.md 记录依据
@@ -437,23 +434,23 @@ python3 book/studio/lab.py check 1
 </thead>
 <tbody>
 <tr>
-<td><a href="guide/index.html#project-1">项目 1</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md">Mads-Lens</a></td>
+<td><a href="guide/index.html#project-1">项目 1</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/README.md">Mads-Lens</a></td>
 <td>搭建观察台，展示工具结果、真实父子调用与会话恢复。</td>
 </tr>
 <tr>
-<td><a href="guide/index.html#project-2">项目 2</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/README.md">Mads-Loop</a></td>
+<td><a href="guide/index.html#project-2">项目 2</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/README.md">Mads-Loop</a></td>
 <td>实现能修改仓库的循环，在干净的环境里检查补丁。</td>
 </tr>
 <tr>
-<td><a href="guide/index.html#project-3">项目 3</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/README.md">Mads-Opt</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf">原课作业课件</a></td>
+<td><a href="guide/index.html#project-3">项目 3</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/README.md">Mads-Opt</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf">原课作业课件</a></td>
 <td>根据工具记录改进运行框架，比较和回放各次候选。</td>
 </tr>
 <tr>
-<td><a href="guide/index.html#project-4">项目 4</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/README.md">Mads-Serve</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment4.pdf">原课作业课件</a></td>
+<td><a href="guide/index.html#project-4">项目 4</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/README.md">Mads-Serve</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment4.pdf">原课作业课件</a></td>
 <td>运行模型服务，用同一批任务同时衡量用时与通过数。</td>
 </tr>
 <tr>
-<td><a href="guide/index.html#project-5">项目 5</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md">Mads-Stack</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment5.pdf">原课作业课件</a></td>
+<td><a href="guide/index.html#project-5">项目 5</a> · <a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/README.md">Mads-Stack</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment5.pdf">原课作业课件</a></td>
 <td>保持同一模型进程与代码，连续完成系统题、仓库修复两轮。</td>
 </tr>
 </tbody>

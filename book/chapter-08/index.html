@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -221,7 +218,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 08</code></p>
 <h2 id="section-1">8.1 把题面写成可检验的行为</h2>
 <p>一份修复有两个责任：让原先错误的行为变对，并保持已经正确的行为。先运行原版建立基线，再在相同起点应用候选，重跑相同的检查。如果原版已经通过某项目标检查，就无法用它证明这一处是这次修复带来的提升。</p>
-<p>在 <a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 单题记录</a>中，<code>fail_to_pass</code> 记录原先失败、需要修复的测试，<code>pass_to_pass</code> 记录原先就通过、必须保留的行为。两组都要非空且全过。</p>
+<p>在 <a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/results/ansible-tests.json">Ansible 单题记录</a>中，<code>fail_to_pass</code> 记录原先失败、需要修复的测试，<code>pass_to_pass</code> 记录原先就通过、必须保留的行为。两组都要非空且全过。</p>
 <figure><img src="assets/fig-08-1.png" alt="Ansible 验收的两道门槛">
 <figcaption><strong>图 8.1　Ansible 验收的两道门槛。</strong> 前两行来自实测，第三行只改动一项保留测试。即使总计 174/175 通过，仍有一项旧行为被破坏。</figcaption></figure>
 <pre><code class="language-python">import json
@@ -248,7 +245,7 @@ assert not accepted({**conditions[&quot;agent&quot;], &quot;fail_to_pass&quot;: 
 </blockquote>
 <h2 id="section-2">8.2 选基准前先看评分单位</h2>
 <p>有的基准看工具名和参数，有的检查网页或文件最终状态，有的在干净代码库里应用补丁后运行测试。一次工具调用正确，不代表整个用户任务完成；整题失败，也可能已经修复了多数目标行为。选评价单位时，应先回答读者最终要依赖什么。</p>
-<p>打开<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">五题自主批次</a>，再看<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">单题三次评分</a>。前者可回答“自主完成过几题”；后者可以解释一次尝试从 4/8 退到 0/8。把后者的部分通过写成整题通过，会改变分母。报告成绩时写清任务数、测试项数、是否有人工定位。</p>
+<p>打开<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">五题自主批次</a>，再看<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">单题三次评分</a>。前者可回答“自主完成过几题”；后者可以解释一次尝试从 4/8 退到 0/8。把后者的部分通过写成整题通过，会改变分母。报告成绩时写清任务数、测试项数、是否有人工定位。</p>
 <figure><img src="assets/fig-08-2.png" alt="评分单位改变排名">
 <figcaption><strong>图 8.2　评分单位改变排名。</strong> 每格代表一个用例，深色为通过。甲通过的用例更多，乙却是唯一完整交付一道题的方案。</figcaption></figure>
 <p><strong>动手</strong>　先独立判断两组，再把结论合起来。把同一判据用于 baseline 和 agent，写下为什么两行结果不同。</p>
@@ -258,7 +255,7 @@ assert not accepted({**conditions[&quot;agent&quot;], &quot;fail_to_pass&quot;: 
 </blockquote>
 <h2 id="section-3">8.3 给评测器做一次反向检查</h2>
 <p>把待测项目想象成考场。模型若能提前读取上游修复或隐藏检查，得分会混入答案泄漏。把修复前的源码提供给智能体，在另一个干净容器里挂入检查与候选，能把生成过程和评分过程分开。另外，评分器自身也可能装错环境，因此需要先复验“原版失败、参考修复通过”。</p>
-<p>按<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/mytest/README.md">四道自建题验证步骤</a>选零容量回看。写下预期：第一次查看不能吞掉元素，随后迭代仍能读到它。再改变输入，把第一个元素换成 None。已有记录里一个通过 4/4 的候选在这个变式上出错了。这个反例告诉你测试集覆盖到哪儿，也给下一轮评测增加了一个可重复的问题。</p>
+<p>按<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/mytest/README.md">四道自建题验证步骤</a>选零容量回看。写下预期：第一次查看不能吞掉元素，随后迭代仍能读到它。再改变输入，把第一个元素换成 None。已有记录里一个通过 4/4 的候选在这个变式上出错了。这个反例告诉你测试集覆盖到哪儿，也给下一轮评测增加了一个可重复的问题。</p>
 <p>把零容量回看的小测写成可手工执行的顺序。准备数据 [None, 7]，先看一眼，随后连续取出两个元素。期望的两次取出仍是 None、7。若实现把 None 同时用作“没有缓存”标记，第一眼可能看对，下一步却漏掉第一个元素。多查一步状态，就能发现只核对返回文本时漏过的问题。</p>
 <p><strong>卡住时</strong>　把目标组写成 0/0，保留组写成 1/1。若仍判断通过，把“有没有执行测试”和“执行的是否全通过”分两列填写。然后只让保留组错一项，观察哪列应翻转。</p>
 <p>在根目录运行 <code>python3 book/practice/run.py check 08</code> 核对本章样本。</p>

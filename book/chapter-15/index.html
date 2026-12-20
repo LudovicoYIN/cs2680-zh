@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -219,14 +216,14 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>同样的通过数可能来自不同补丁。用作业 3 的回放记录核对补丁身份、人工提示与评分条件。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 15</code></p>
 <h2 id="section-1">15.1 先辨认报告中的分母</h2>
-<p>在<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
+<p>在<a href="../../coursework/assignments/03-mads-opt/results/public-five-dispatcher.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/public-five-dispatcher.json">公开五题批次</a>中，0/5 的单位是完整任务。它与“所有测试用例都失败”并不等价。找一题的 evaluations，看它是否提交候选、候选多少字节、测试总项数是多少。把单题结果重新写成“整题通过与否；已通过哪些行为”。</p>
 <p>假设同样是 0 分，甲题没有生成补丁，乙题生成了补丁但编译失败，丙题只差一条断言。对甲先查生成和交卷入口，对乙先看编译输出，对丙才直接读失败断言。三种记录混成同一个零，下一轮很容易把时间花在错误的位置。</p>
 <p><strong>动手</strong>　固定评分分母，用 total 减 failed 得到每轮通过数。分数持平时保留较早候选，方便复核首次出现的补丁。</p>
 <blockquote>
 <p>课程出处　<a href="../guide/index.html#lesson-15">第 15 讲资料</a> · 加密反馈课的公开替代材料</p>
 </blockquote>
 <h2 id="section-2">15.2 加了提示以后，名字该怎么写？</h2>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/element-lab/README.md">Element 实验</a>中，自主候选通过 52 项。提供文件和分片要求后通过 58 项；进一步限定修改位置与范围后，一份候选通过全部 61 项。各阶段使用的信息量不同。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/element-lab/README.md">Element 实验</a>中，自主候选通过 52 项。提供文件和分片要求后通过 58 项；进一步限定修改位置与范围后，一份候选通过全部 61 项。各阶段使用的信息量不同。</p>
 <figure><img src="assets/fig-15-1.png" alt="Element 实验的 61 项检查">
 <figcaption><strong>图 15.1　Element 实验的 61 项检查。</strong> 深色表示通过，按数量排列。修订时提供了路径与修改范围，提升不能全部归因于模型。</figcaption></figure>
 <p>向下一位复验者交付两张相同的任务卡，一张只写症状，另一张再给出相关文件路径。若两张卡只保存最终分数，事后无法知道第二张得到了人工帮助。把「额外输入」也当成需要记录的实验条件，复核时就能区分定位能力和给定位置后的修复能力。</p>
@@ -268,7 +265,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 </tbody>
 </table>
 <p>只看总分，第三次已回升。逐项比较才看出它修复了 5，也丢掉了 4。若目标是恢复初版，应核对基线版本与补丁 A，再按相同环境重跑。如果只剩三行总分，就连哪一项发生了交换也无法还原。</p>
-<p>在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">回放记录</a>中比较 final 的字节数、指纹与第 0 次的值。先验证文件相同，再看通过数是否恢复。若这次评分所需镜像不可用，把它标为未完成，并保留候选及错误记录；没有执行的用例无法区分两种补丁优劣。</p>
+<p>在<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">回放记录</a>中比较 final 的字节数、指纹与第 0 次的值。先验证文件相同，再看通过数是否恢复。若这次评分所需镜像不可用，把它标为未完成，并保留候选及错误记录；没有执行的用例无法区分两种补丁优劣。</p>
 <pre><code class="language-python">import json
 from pathlib import Path
 

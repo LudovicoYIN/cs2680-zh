@@ -65,7 +65,7 @@ def main():
     if args.release_source:
         files.update(ROOT / name for name in (
             "README.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/coursebook.yml",
-            "book/BUILD.md", "book/package.py", "book/print.cjs", "book/equations.py", "book/distribute.py", "book/assets/cover.webp"))
+            "book/BUILD.md", "book/package.py", "book/print.cjs", "book/equations.py", "book/distribute.py", "book/assets/cover.svg"))
         files.update((BOOK / "tests").glob("test_*"))
     elif slides.is_dir():
         for section in ("readings", "notes", "assignments"):

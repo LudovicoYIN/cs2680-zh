@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -229,7 +226,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <section class="evidence-lab" aria-label="用原始记录练习" hidden><script type="application/json">{"kind":"time","model":"Qwen3.5-4B","rows":[{"prompt":"What is 17 times 23? Return only the integer.","first":0.3038648369984003,"end":0.3413021089982067},{"prompt":"Reverse the ASCII string 'stressed'. Return just the result.","first":0.036000318999867886,"end":0.060980988997471286},{"prompt":"Output only the JSON array [2,3,5] without whitespace.","first":0.03581347100043786,"end":0.12584201199933887}]}</script></section>
 
 <p>纸笔核对时，将“第一次显示”重新设为零。第二题从这一刻等到结束约 25 毫秒。比较两行时可以说算术题的首次可见更晚；要把差距归因给排队或某个 GPU 算子，还须补服务端观测。</p>
-<p><a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>里，首题 17 × 23 的返回值为 391。首次可见后，客户端又等了约 37 毫秒。</p>
+<p><a href="../../coursework/assignments/04-mads-serve/results/sglang-native-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/sglang-native-3090.json">原生 SGLang 单卡记录</a>里，首题 17 × 23 的返回值为 391。首次可见后，客户端又等了约 37 毫秒。</p>
 <figure><img src="assets/fig-12-1.png" alt="原生 SGLang 首题 17 × 23 的单次记录">
 <figcaption><strong>图 12.1　原生 SGLang 首题 17 × 23 的单次记录。</strong> 用户约 89% 的等待发生在第一段输出前，客户端计时无法分离排队与预填充。</figcaption></figure>
 <p>想象用户看到的是整块文本而非逐词元流。即使设备更早算出了首个词元，浏览器可能一直等到缓冲区刷新才显示文字。做两组实验时要保持客户端的读取与显示方式相同，并写明指标取的是服务端还是客户端时间。</p>

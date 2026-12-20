@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -231,7 +228,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <figure><img src="assets/fig-07-1.png" alt="项目隔离的最小测试">
 <figcaption><strong>图 7.1　项目隔离的最小测试。</strong> 中间一列同时检查甲是否已失效、乙是否被误删；只测最后一列会漏掉中间错误。</figcaption></figure>
 <p>甲失效后依次读取甲、乙。若读到 A、B，排查甲的失效逻辑；若两者皆空，检查是否误删乙；若都是 B，核对项目标识。</p>
-<p>把“刚才的编号是什么”换成“文件现在写的是什么”，观察答案需要的证据如何改变。前者可以检查<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">同一会话的追问</a>，后者需要读取当前文件。一个系统能答对前者，只证明它在该会话保留了信息。要评估跨会话检索，还要真正另开会话并控制它能读取的外部存储。</p>
+<p>把“刚才的编号是什么”换成“文件现在写的是什么”，观察答案需要的证据如何改变。前者可以检查<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn2.jsonl">同一会话的追问</a>，后者需要读取当前文件。一个系统能答对前者，只证明它在该会话保留了信息。要评估跨会话检索，还要真正另开会话并控制它能读取的外部存储。</p>
 <p><strong>失效后，旧回复又回来了。</strong> 想象甲在第 1 秒发起一次慢读取，第 2 秒把 A 更新为 C，第 3 秒才收到旧请求返回的 A。如果按到达顺序写回缓存，旧值会覆盖新值。给每次读取附上发起时的版本，写回前核对当前版本。</p>
 <figure><img src="assets/fig-07-2.png" alt="过期回复的竞争">
 <figcaption><strong>图 7.2　过期回复的竞争。</strong> 版本号随内容一起传递；第 1 版即使最后到达，也无权覆盖第 2 版。</figcaption></figure>
@@ -247,7 +244,7 @@ print(memory[&quot;甲&quot;], memory[&quot;乙&quot;])
 <p>课程出处　<a href="https://cs2680.seas.harvard.edu/slides/6_agent_design_3.pdf#page=16">原课 PDF 第 16–21 页</a></p>
 </blockquote>
 <h2 id="section-3">7.3 故障最早出现在哪一层？</h2>
-<p>对照<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
+<p>对照<a href="../../coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/latency-excerpt.jsonl">真实修复轨迹</a>：首次 Read 的路径无效，后续改用练习目录；Edit 成功，Bash 则等待许可。它们表面上都拖慢任务，但修复位置不同。前者应检查路径构造与反馈，后者需要正确处理授权状态。盲目重发相同请求会把同一个错误再付费重做一次。</p>
 <p>用纸写一张诊断单：第一处异常、它的输入、已经成功的上一步、最小复验。若一次调用没有回执，先检查下游是否已经改变文件；确认状态后再决定重试。对于读操作与会产生副作用的操作，应采取不同恢复策略。这样记录下来，下次接手的人才能辨认是新故障还是同一次未完成的运行。</p>
 <p>用这个小故障试填诊断单：文件实际存在，工具第一次收到另一目录的绝对路径并返回权限错误。能定位到的第一处异常是请求使用了不合适的路径。把“文件被删除”列为结论就越过了证据；最小复验是在已获准的练习目录用正确路径再读一次。</p>
 <p><strong>卡住时</strong>　先更新甲，立即读取乙。如果乙也变了，先查写入和读取使用的项目键。若只有甲失效后仍能读出旧值，再查删除动作。两种错误出现在不同步骤。</p>

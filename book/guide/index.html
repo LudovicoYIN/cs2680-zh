@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -368,24 +365,24 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>先观察一次工具调用，再让智能体修改代码、评估改动，最后把推理服务接进完整任务。下列记录随书提供。完整工程和英文原题需联网打开。</p>
 
 <h3 id="project-1">项目 1 · Mads-Lens　观察一次委派</h3>
-<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">随书记录</a>，配合<a href="../chapter-01/index.html">第 1 章</a>复核。沿着第一轮的工具请求找到子智能体的读取回执。哪一行证明它真的打开了文件？用第 3 章的调用树标出主、子调用的编号。</p>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment1">英文原题</a></p>
+<p>打开<a href="../../coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/results/nested-live-turn1.jsonl">随书记录</a>，配合<a href="../chapter-01/index.html">第 1 章</a>复核。沿着第一轮的工具请求找到子智能体的读取回执。哪一行证明它真的打开了文件？用第 3 章的调用树标出主、子调用的编号。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment1">英文原题</a></p>
 
 <h3 id="project-2">项目 2 · Mads-Loop　判断补丁能否交付</h3>
-<p>打开<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/results/ansible-tests.json">随书记录</a>，配合<a href="../chapter-08/index.html">第 8 章</a>复核。对比原版与候选的两组检查。即使目标全部通过，保留检查少过一项会怎样？把“修好问题”和“没有回归”分别写成一个条件。</p>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment2">英文原题</a></p>
+<p>打开<a href="../../coursework/assignments/02-mads-loop/results/ansible-tests.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/results/ansible-tests.json">随书记录</a>，配合<a href="../chapter-08/index.html">第 8 章</a>复核。对比原版与候选的两组检查。即使目标全部通过，保留检查少过一项会怎样？把“修好问题”和“没有回归”分别写成一个条件。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment2">英文原题</a></p>
 
 <h3 id="project-3">项目 3 · Mads-Opt　决定何时回退</h3>
-<p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">随书记录</a>，配合<a href="../chapter-15/index.html">第 15 章</a>复核。比较每轮补丁和得分。回退后怎样证明程序确实恢复到了先前的版本？把分数和补丁指纹并排写进记录。</p>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment3">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf">原课作业课件</a></p>
+<p>打开<a href="../../coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/results/openlibrary-rollback-replay.json">随书记录</a>，配合<a href="../chapter-15/index.html">第 15 章</a>复核。比较每轮补丁和得分。回退后怎样证明程序确实恢复到了先前的版本？把分数和补丁指纹并排写进记录。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment3">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf">原课作业课件</a></p>
 
 <h3 id="project-4">项目 4 · Mads-Serve　核算加速的代价</h3>
-<p>打开<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">随书记录</a>，配合<a href="../chapter-19/index.html">第 19 章</a>复核。同批二十题用时缩短，成功数却从 7 变成 5。找出哪些题新增通过、哪些题丢分。把整批用时与成功题数分别报告，再解释是否应当切换配置。</p>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment4">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment4.pdf">原课作业课件</a></p>
+<p>打开<a href="../../coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/results/public-20-draft-comparison.json">随书记录</a>，配合<a href="../chapter-19/index.html">第 19 章</a>复核。同批二十题用时缩短，成功数却从 7 变成 5。找出哪些题新增通过、哪些题丢分。把整批用时与成功题数分别报告，再解释是否应当切换配置。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment4">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment4.pdf">原课作业课件</a></p>
 
 <h3 id="project-5">项目 5 · Mads-Stack　复验完整系统</h3>
-<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">随书记录</a>，配合<a href="../chapter-24/index.html">第 24 章</a>复核。检查两轮是否复用了模型进程。系统题与仓库题各自的分母是多少？写下复验所需的环境、输入和评分方式，交给同伴重算。</p>
-<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment5">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment5.pdf">原课作业课件</a></p>
+<p>打开<a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">随书记录</a>，配合<a href="../chapter-24/index.html">第 24 章</a>复核。检查两轮是否复用了模型进程。系统题与仓库题各自的分母是多少？写下复验所需的环境、输入和评分方式，交给同伴重算。</p>
+<p><a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/README.md">完整工程</a> · <a href="https://cs2680.seas.harvard.edu/assignments/assignment5">英文原题</a> · <a href="https://cs2680.seas.harvard.edu/slides/assignment5.pdf">原课作业课件</a></p>
 </main></div>
 <script>
 const closedAnswers = new Set();

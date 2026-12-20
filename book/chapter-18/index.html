@@ -181,12 +181,8 @@ h3[id="practice"] { margin: 2em 0 .6em; color: var(--accent); }
 .formula{overflow-x:auto;max-width:100%;margin:1.3em 0;padding:.6em .1em;break-inside:avoid;font-size:1.17em;color:#132f53}
 math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 @media(max-width:760px){.find{width:100%}.find ol{width:100%}.formula{font-size:1em}}
-.title-page{break-after:page;border-top:3pt solid #1f466f;padding:7mm 0 8mm;color:#203f63}
-.edition{font:600 11pt Arial,sans-serif;letter-spacing:.15em;color:#526882}
-.book-title{margin:28mm 0 0;font:700 35pt/1.4 "Noto Serif SC","Songti SC",serif;color:#142d4b}
-.subtitle{font-size:19pt;letter-spacing:.09em}
-.title-page svg{margin:19mm 0 20mm;width:100%}
-.credit{border-top:1px solid #7389a3;padding:5mm 0 11mm;font-size:13pt;line-height:1.8}
+.title-page{break-after:page}
+.title-page svg{display:block;width:100%;height:auto}
 .paper-toc{break-after:page}
 .paper-toc a{display:block;padding:1.2mm 0;text-decoration:none;border-bottom:.5pt solid #dbe2eb;font-size:11pt;line-height:1.45}
 .paper-toc b{font-family:Consolas,monospace;color:#a6471b;padding-right:6mm}
@@ -199,8 +195,9 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
  .volume #study table,.volume #atlas table{font-size:9.4pt}
  .volume #study th,.volume #study td,.volume #atlas th,.volume #atlas td{padding:1.15mm}
  .volume #atlas-section-2,.volume #study-section-3{break-before:page}
- .volume .title-page{page:cover}
- @page cover{@bottom-left{content:none}@bottom-right{content:none}}
+ .volume .title-page{page:cover;width:210mm;height:296.9mm;overflow:hidden;background:#081930}
+ .volume .title-page svg{width:210mm;height:296.8mm}
+ @page cover{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
 }
 .review-note{border-top:1px solid #a9bacf;margin-top:1.5rem;padding-top:.45rem;break-inside:avoid}
 .review-note p{margin:.25em 0}
@@ -219,7 +216,7 @@ math{font-family:"Cambria Math","Latin Modern Math","STIX Two Math",math}
 <p>四道系统题只通过一道。沿评分流程定位另外三道题停在哪一步，再决定是否需要重新生成候选。</p>
 <p><strong>练习</strong>　<code>python3 book/practice/run.py start 18</code></p>
 <h2 id="section-1">18.1 把“没通过”拆成几个阶段</h2>
-<p><a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>中，会议排程题运行并通过了 3 项检查。其余三题都停在依赖准备阶段。</p>
+<p><a href="../../coursework/assignments/05-mads-stack/results/paired-rounds-3090.json" data-print-url="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/results/paired-rounds-3090.json">连续双轮记录</a>中，会议排程题运行并通过了 3 项检查。其余三题都停在依赖准备阶段。</p>
 <figure><img src="assets/fig-18-1.png" alt="系统题的评分路径">
 <figcaption><strong>图 18.1　系统题的评分路径。</strong> 四道题中三道在准备依赖时中断。仅凭最终的 1/4，无法判定其余三份实现会在哪条断言上失败。</figcaption></figure>
 <p><strong>同样的分母，两种不同的计数。</strong> 在仓库根目录运行下面的代码。先判断该题是否留下了测试统计，再看宿主给出的最终结论。</p>
@@ -274,7 +271,7 @@ print(sum(row[&quot;solved&quot;] for row in rows), len(rows))
 <p>课程出处　<a href="../guide/index.html#lesson-18">第 18 讲资料</a> · 教材基础设施练习</p>
 </blockquote>
 <h2 id="section-3">18.3 两次实验怎样证明用的是同一个系统？</h2>
-<p>对照<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
+<p>对照<a href="https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/README.md">作业 5 教程</a>里的两轮计时。相同的模型别名可以在不同进程上出现，因此实验还核对进程启动身份、提交包和仓库补丁指纹。不同轮次要分别定义开始与结束，最后一份候选交卷后仍可能有评分器工作。</p>
 <p>请设计一个最小复验清单，要求另一人能区分“模型重新生成了新解”和“宿主把旧解又评了一遍”。候选指纹、生成记录、评分运行标识应分别保存。把基础设施优化的收益写成“从一次改动到可核对结果的时间”，这往往更贴近开发者的等待。</p>
 <p>试给两份目录命名为 run-A 和 run-B，再把 A 的候选文件复制到 B 里评分。目录名变了，但内容摘要相同；它能检验评分可复现性。若想检验模型两次能否独立生成同一个解，第二次还得有新的生成请求和返回记录，两种试验可以共享评分脚本。</p>
 <p><strong>动手</strong>　在系统题小结并排填入 4、1、1，分别写上列名。如果复验只选到达测试阶段的题，要在表旁交代选题条件。在根目录运行 <code>python3 book/practice/run.py check 18</code> 核对本章样本。</p>

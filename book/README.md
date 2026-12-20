@@ -18,7 +18,7 @@
 
 ## 如何复现实验
 
-离线包解压后打开根目录的 `index.html`。随书回放和练习只需浏览器与 Python 3.8 以上版本。重跑模型时参见 [3090 实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/3090-lab.md)。课件、原始记录与 Datawhale 延伸阅读列在相关小节，网页中 ↗ 表示联网链接。
+离线包解压后打开根目录的 `index.html`。随书回放和练习只需浏览器与 Python 3.8 以上版本。重跑模型时参见 [3090 实验环境](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/3090-lab.md)。课件、原始记录与 Datawhale 延伸阅读列在相关小节，网页中 ↗ 表示联网链接。
 
 在同时包含 `book/` 和 `coursework/` 的目录打开终端。独立代码段可保存为 `practice.py` 后运行。下例用第 3 章练习调用树，其他章节替换两位章号即可。Windows 可用 `py -3` 代替 `python3`。
 
@@ -112,8 +112,8 @@ demo 运行随书参考实现，不读取个人答案。前四项会报告修复
 
 | 项目 | 交付与验收 |
 | --- | --- |
-| [项目 1](guide/README.md#project-1) · [Mads-Lens](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
-| [项目 2](guide/README.md#project-2) · [Mads-Loop](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
-| [项目 3](guide/README.md#project-3) · [Mads-Opt](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/03-mads-opt/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf) | 根据工具记录改进运行框架，比较和回放各次候选。 |
-| [项目 4](guide/README.md#project-4) · [Mads-Serve](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/04-mads-serve/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
-| [项目 5](guide/README.md#project-5) · [Mads-Stack](https://github.com/LudovicoYIN/cs2680-zh/blob/5ce2f36d0ca8a06fbd43011575608a9bb1242c1d/coursework/assignments/05-mads-stack/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
+| [项目 1](guide/README.md#project-1) · [Mads-Lens](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/01-mads-lens/README.md) | 搭建观察台，展示工具结果、真实父子调用与会话恢复。 |
+| [项目 2](guide/README.md#project-2) · [Mads-Loop](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/02-mads-loop/README.md) | 实现能修改仓库的循环，在干净的环境里检查补丁。 |
+| [项目 3](guide/README.md#project-3) · [Mads-Opt](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/03-mads-opt/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/8_assignment3.pdf) | 根据工具记录改进运行框架，比较和回放各次候选。 |
+| [项目 4](guide/README.md#project-4) · [Mads-Serve](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/04-mads-serve/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment4.pdf) | 运行模型服务，用同一批任务同时衡量用时与通过数。 |
+| [项目 5](guide/README.md#project-5) · [Mads-Stack](https://github.com/LudovicoYIN/cs2680-zh/blob/3d66c870b443b8b91248cb24e569b0eda145a294/coursework/assignments/05-mads-stack/README.md) · [原课作业课件](https://cs2680.seas.harvard.edu/slides/assignment5.pdf) | 保持同一模型进程与代码，连续完成系统题、仓库修复两轮。 |
