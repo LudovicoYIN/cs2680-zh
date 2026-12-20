@@ -8,7 +8,11 @@
 
 **最新发行版**　[整本中文 PDF](https://github.com/LudovicoYIN/cs2680-zh/releases/latest/download/CS2680-coursebook-zh.pdf) · [离线阅读与练习包](https://github.com/LudovicoYIN/cs2680-zh/releases/latest/download/CS2680-coursebook-offline.zip) · [本版说明](https://github.com/LudovicoYIN/cs2680-zh/releases/latest)
 
-## v0.2.0 · 从零构建现代 AI 系统
+## 一起共建这门中文课
+
+欢迎把你第一次卡住的地方写成一个[问题](https://github.com/LudovicoYIN/cs2680-zh/issues/new/choose)，也欢迎补一张解释原理的图、提交一组可复现的计时，或给已有例子找一个反例。每次只改一处也很有价值。[参与指南](CONTRIBUTING.md) · [查看贡献者](https://github.com/LudovicoYIN/cs2680-zh/graphs/contributors)
+
+## v0.1.1 · 从零构建现代 AI 系统
 
 [在线阅读](https://ludovicoyin.github.io/cs2680-zh/) · [21 天学习计划与 Notebook](book/study/README.md) · [综合项目 Mini AI System](book/chapter-24/README.md#section-5) · [术语与论文](book/atlas/README.md)
 

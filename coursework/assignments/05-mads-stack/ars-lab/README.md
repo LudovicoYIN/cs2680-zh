@@ -1,6 +1,6 @@
 # 只知道密度，怎样抽出形状正确的随机数？
 
-给你一条钟形曲线，纵轴整体乘上 100 倍，随机数的分布应该改变吗？作业 5 的 `adaptive-rejection-sampler` 要求用 R 编写采样器，接受调用方提供的一维密度，检测不合法的输入，并用已知分布检验输出。十二题批次中，原智能体在本题用了 32 次模型请求，多次探查或尝试安装 R，直到轮数耗尽。写文件的工具调用中没有一次指向 `ars.R`。随后评分端下载 Python 时连接中断。本实验在相同任务镜像内装好 R，用独立编写的课堂版本跑通原版评分，**9/9 通过，奖励 1**。[原题](https://github.com/laude-institute/terminal-bench-2/blob/69671fbaac6d67a7ef0dfec016cc38a64ef7a77c/tasks/adaptive-rejection-sampler/instruction.md) · [实测记录](results.json)
+给你一条钟形曲线，纵轴整体乘上 100 倍，随机数的分布应该改变吗？作业 5 的 `adaptive-rejection-sampler` 要求用 R 编写采样器，接受调用方提供的一维密度，检测不合法的输入，并用已知分布检验输出。十二题批次中，原智能体在本题用了 32 次模型请求，多次探查或尝试安装 R，直到轮数耗尽。写文件的工具调用中没有一次指向 `ars.R`。随后评分端下载 Python 时连接中断。本实验在相同任务镜像内装好 R，用课堂版本跑通原版评分，**9/9 通过，奖励 1**。[原题](https://github.com/laude-institute/terminal-bench-2/blob/69671fbaac6d67a7ef0dfec016cc38a64ef7a77c/tasks/adaptive-rejection-sampler/instruction.md) · [实测记录](results.json)
 
 ## 从三个黑点读懂一次提议
 

@@ -29,7 +29,7 @@ python3 run_checks.py reference.diff
 | --- | --- | ---: |
 | [full-batch.diff](full-batch.diff) | 五题自主运行保存的原始候选 | 4/8 |
 | [guided.diff](guided.diff) | 将实际调用的源码和课堂现象提供给同一模型后生成 | 6/8 |
-| [reference.diff](reference.diff) | 教程作者独立编写，供逐行对照 | 8/8 |
+| [reference.diff](reference.diff) | 随课参考补丁，供逐行对照 | 8/8 |
 
 最后一条命令在 3090 主机上通过了 20 项项目已有测试和 8 项课堂检查。参考补丁另在课程原版调度器内通过 8/8，单题判为通过。五题自主批次的整题成绩仍为 0/5。[补丁校验值及逐次评分](results.json) · [上游许可证](UPSTREAM-LICENSE)
 

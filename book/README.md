@@ -14,7 +14,7 @@
 | 用户等在哪一步？ | [第 12.1 节](chapter-12/README.md#section-1) | 发出、首段可见、结束三个时刻 |
 | 多开一个槽就能提速吗？ | [第 21.2 节](chapter-21/README.md#section-2) | 固定请求后改变客户端数与槽数 |
 
-[21 天组队学习](study/README.md) · [Mini AI System 综合项目](chapter-24/README.md#section-5) · [术语和论文索引](atlas/README.md)
+[参与共建](https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md) · [21 天组队学习](study/README.md) · [Mini AI System 综合项目](chapter-24/README.md#section-5) · [术语和论文索引](atlas/README.md)
 
 ## 如何复现实验
 

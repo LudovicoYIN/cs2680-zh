@@ -1,6 +1,6 @@
 # 课程地图
 
-第一次来，从[第一章](../chapter-01/README.md)追踪一次文件读取。想先试一试，打开[三道自测题](../tryout/README.md)。已在跟课的读者可以按日期查资料，或从五个项目里选一份记录复核。想动手搭系统，进入[从零实现的五个实验](../README.md#section-2)。带 ↗ 的链接需要联网。
+第一次来，从[第一章](../chapter-01/README.md)追踪一次文件读取。想先试一试，打开[三道自测题](../tryout/README.md)。已在跟课的读者可以按日期查资料，或从五个项目里选一份记录复核。想动手搭系统，进入[从零实现的五个实验](../README.md#section-2)。读到不易理解的地方，欢迎[提出问题](https://github.com/LudovicoYIN/cs2680-zh/issues/new/choose)或[参与共建](https://github.com/LudovicoYIN/cs2680-zh/blob/main/CONTRIBUTING.md)。带 ↗ 的链接需要联网。
 
 [21 天学习计划](../study/README.md) · [综合项目](../chapter-24/README.md#section-5) · [张量与概率](../chapter-12/README.md#section-5) · [GPU 与 CUDA](../chapter-13/README.md#section-5) · [术语索引](../atlas/README.md)
 
