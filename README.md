@@ -4,9 +4,21 @@
 
 跟着哈佛 CS2680，从一次文件读取追到一次模型推理。前半程自己搭智能体观察台，看模型怎样调用工具、怎样和子智能体协作；后半程用单卡运行记录算延迟、吞吐和显存，解释同一个系统为什么有时快、有时慢。
 
-**[开始读第一章](book/chapter-01/README.md)** · [两篇 24 章的分节目录](book/README.md) · [五份实践作业与录像](coursework/assignments/README.md)
+**[课程地图与五个项目](book/guide/README.md) · [开始读第一章](book/chapter-01/README.md)** · [两篇 24 章的分节目录](book/README.md) · [五份实践作业与录像](coursework/assignments/README.md)
 
-**v0.1.0 下载**　[整本中文 PDF](https://github.com/LudovicoYIN/cs2680-zh/releases/download/v0.1.0/CS2680-coursebook-zh.pdf) · [离线阅读与练习包](https://github.com/LudovicoYIN/cs2680-zh/releases/download/v0.1.0/CS2680-coursebook-offline.zip) · [本版说明](https://github.com/LudovicoYIN/cs2680-zh/releases/tag/v0.1.0)
+**最新发行版**　[整本中文 PDF](https://github.com/LudovicoYIN/cs2680-zh/releases/latest/download/CS2680-coursebook-zh.pdf) · [离线阅读与练习包](https://github.com/LudovicoYIN/cs2680-zh/releases/latest/download/CS2680-coursebook-offline.zip) · [本版说明](https://github.com/LudovicoYIN/cs2680-zh/releases/latest)
+
+## v0.2.0 · 从零构建现代 AI 系统
+
+[在线阅读](https://ludovicoyin.github.io/cs2680-zh/) · [21 天学习计划与 Notebook](book/study/README.md) · [综合项目 Mini AI System](book/chapter-24/README.md#section-5) · [术语与论文](book/atlas/README.md)
+
+想从计算过程开始，可先读[张量、矩阵与概率](book/chapter-12/README.md#section-5)，再看[CUDA 执行模型](book/chapter-13/README.md#section-5)。五项实现与七项数值实验可在普通电脑运行。第 16 章提供 RTX 3090 原始计时，重测核函数才需要 GPU。
+
+~~~sh
+python3 book/studio/lab.py demo
+python3 book/studio/mechanics.py
+python3 book/studio/mini.py
+~~~
 
 ## 这门课怎么学
 
@@ -72,7 +84,7 @@ python3 book/practice/run.py start 01
 ## 阅读与维护
 
 - 按讲次查[课件与指定阅读](coursework/lectures/README.md)，或浏览[中文课表、汉化课件与英文原件](doc/README.md)。
-- 离线阅读时，用浏览器打开仓库里的 `book/index.html`。目录页可以打印整本教材，各章也可以单独导出 PDF。
+- 离线阅读时，用浏览器打开根目录的 `index.html`。旧版压缩包从 `book/index.html` 进入。目录页可以打印整本教材，各章也可以单独导出 PDF。
 - 反馈问题或提交修改请看[贡献指南](CONTRIBUTING.md)。维护教材可查阅[教材构建与发版说明](book/BUILD.md)或[课件汉化指南](doc/AGENTS.md)。
 
 ## 致谢与引用

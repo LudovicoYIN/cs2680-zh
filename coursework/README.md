@@ -1,5 +1,7 @@
 # CS2680 课程实践
 
+[课程地图与五个项目](../book/guide/README.md) · [教材目录](../book/README.md)
+
 ## 作业
 
 从[五份作业与实操录像](assignments/README.md)选一个项目。需要重新运行模型时，先按[3090 实验环境](3090-lab.md)完成一次请求。提交前可核对[起始代码和归档包](source-packages.md)。

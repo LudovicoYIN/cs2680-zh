@@ -206,8 +206,9 @@ def samples(n):
             (
                 "授权和结果是两个条件",
                 actions([(True, False), (False, True)]),
-                ["执行失败", "等待授权"],
+                ["执行失败", "授权异常"],
             ),
+            ("缺授权且有失败回执", actions([(False, False)]), ["授权异常"]),
         ]
     if n == 12:
         source = SERVE + "sglang-native-3090.json"

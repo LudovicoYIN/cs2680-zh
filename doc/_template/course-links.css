@@ -1,0 +1,10 @@
+/* Keep navigation and reading lists usable when the course CDN is offline. */
+@media screen {
+  .seas-logo-header { max-width:min(65vw, 250px); height:auto }
+  .course-links { max-width:1100px; margin:1rem auto; padding:0 1rem }
+  .course-links a, #schedule a[href*="book/"] { color:#234e83; font-weight:600 }
+  .table-responsive, pre { max-width:100%; overflow-x:auto }
+  .container, .reading-meeting, main { overflow-wrap:anywhere }
+  img { max-width:100% }
+}
+@media print { .course-links { display:none } }

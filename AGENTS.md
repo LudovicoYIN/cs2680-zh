@@ -11,4 +11,4 @@
 
 新增章节时，同步更新[教材目录](book/README.md)、[首页课程目录](README.md)和[逐讲材料入口](coursework/lectures/README.md)。教材引用原课和 Datawhale 的方式见[贡献指南](CONTRIBUTING.md)。
 
-制作公开发行版时，按[教材构建与发版说明](book/BUILD.md)生成 `--release-source` 快照。英文 PDF 在仓库外本地保存，发行版通过哈佛官网链接定位原课页。
+制作公开发行版时，运行 `python3 book/distribute.py 新输出目录`，由同一次构建生成公开源码、PDF、离线包和静态站点，详见[发版说明](book/BUILD.md)。英文 PDF 在仓库外本地保存，发行版通过哈佛官网链接定位原课页。

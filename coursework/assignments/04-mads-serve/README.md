@@ -1,5 +1,7 @@
 # 作业 4：Mads-Serve：掌握推理引擎
 
+[课程地图 · 项目 4](../../../book/guide/README.md#project-4) · [五份实践作业](../README.md)
+
 [学习目录](../../README.md)
 
 先用[第十二章](../../../book/chapter-12/README.md)区分首字与全程，再按[第二十一章](../../../book/chapter-21/README.md)分别计算单、双客户端吞吐量。最后用[第十章](../../../book/chapter-10/README.md)的任务账本检查速度变化能否转化为更多成功题。

@@ -1,5 +1,7 @@
 # 作业 2：Mads-Loop：构建智能体循环
 
+[课程地图 · 项目 2](../../../book/guide/README.md#project-2) · [五份实践作业](../README.md)
+
 [学习目录](../../README.md)
 
 运行评分器前，先用[第八章](../../../book/chapter-08/README.md)的两组测试判断一次修复。提交重试时，用[第六章](../../../book/chapter-06/README.md)的回执簿区分原补丁重试与新候选。

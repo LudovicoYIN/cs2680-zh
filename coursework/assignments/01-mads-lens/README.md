@@ -1,5 +1,7 @@
 # 作业 1：Mads-Lens：观察智能体运行
 
+[课程地图 · 项目 1](../../../book/guide/README.md#project-1) · [五份实践作业](../README.md)
+
 [学习目录](../../README.md)
 
 先在[第一章](../../../book/chapter-01/README.md)做出观察台，用[第三章](../../../book/chapter-03/README.md)的两条调用边核对父子关系。录制作业时，按[第五章](../../../book/chapter-05/README.md)的暂停表指给观众看文件回执和委派回执。

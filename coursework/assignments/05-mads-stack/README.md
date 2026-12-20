@@ -1,5 +1,7 @@
 # 作业 5：Mads-Stack：优化完整技术栈
 
+[课程地图 · 项目 5](../../../book/guide/README.md#project-5) · [五份实践作业](../README.md)
+
 [学习目录](../../README.md)
 
 先用[第十八章](../../../book/chapter-18/README.md)区分宿主通过数、有断言记录数和总题数，再按[第二十四章](../../../book/chapter-24/README.md)分别报告系统题与仓库题，保留每轮的分母与墙钟时间。

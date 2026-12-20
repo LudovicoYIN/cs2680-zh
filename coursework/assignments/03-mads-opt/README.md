@@ -1,5 +1,7 @@
 # 作业 3：Mads-Opt：让每个词元都发挥价值
 
+[课程地图 · 项目 3](../../../book/guide/README.md#project-3) · [五份实践作业](../README.md)
+
 [学习目录](../../README.md)
 
 对照[第十四章](../../../book/chapter-14/README.md)找出 Open Library 首次有效编辑的轮号，再用[第十五章](../../../book/chapter-15/README.md)核对评分和补丁指纹。这两张表可以直接用在优化前后对比中。
